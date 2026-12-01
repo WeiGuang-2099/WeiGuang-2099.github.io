@@ -97,6 +97,25 @@ Rules for the llm-year posts:
 
 - The [Book] paragraphs are the author's Chinese summary of the book. Translate that Chinese. Do not restore the book's original sentences from memory, apart from the few English quotes the post already gives in English, which stay exactly as they are.
 
+## APOSD terms
+
+The aposd posts are reading notes on *A Philosophy of Software Design*, 2nd edition (2021), by John Ousterhout, called APOSD in the posts. Where a Chinese term renders one of the book's own terms or section titles, use the book's English.
+
+- APOSD 读书笔记 0N：…… in a title: "APOSD Reading Notes 0N: ...".
+- 原书要点, the bold label before the author's summary of the book: From the book. 解读: My reading. 原书 X.Y 节: section X.Y of the book. 原文勘误: Erratum.
+- 一句话总览: The chapter in brief; 论证链: The line of argument; 逐段精读 / 逐节精读: Argument by argument / Section by section; 实践清单: Checklist; 关键术语表: Key terms; 自测思考题: Questions to think about; 下一篇: Next; 参考来源: Sources.
+- 复杂性: complexity; 变更放大: change amplification; 认知负荷: cognitive load; 未知的未知: unknown unknowns; 依赖 / 晦涩: dependency / obscurity (the two causes of complexity); 明显 / 明显的系统: obvious / an obvious system; 复杂性是增量式的: complexity is incremental; 零容忍: zero tolerance
+- 消除复杂性 / 封装复杂性: eliminating complexity / encapsulating complexity; 模块化设计: modular design; 深模块 / 浅模块: deep module / shallow module; 信息隐藏 / 信息泄漏: information hiding / information leakage; 时序分解: temporal decomposition; 过度暴露: overexposure; 直通方法: pass-through method; 分派器: dispatcher; 有点通用: somewhat general-purpose; 把错误定义到不存在: define errors out of existence; 把复杂性往下拉: pull complexity downwards; 设计两次: design it twice
+- 红旗: red flag. The book's red flags keep their capitalized English names (Shallow Module, Information Leakage, Vague Name, Nonobvious Code).
+- 战术编程 / 战略编程: tactical programming / strategic programming; 战术龙卷风: tactical tornado; 投资心态: investment mindset; 主动投资 / 被动投资: proactive / reactive investments; 能跑的代码还不够: working code isn't enough; 技术债: technical debt; 交叉点: crossover point; 回本: payback; 滑坡: slippery slope; 赶工期: a crunch; kludge stays kludge
+- 瀑布模型: waterfall model; 增量开发: incremental development; 可塑性: malleability; 持续再设计: continuous redesign
+- 本质复杂性 / 偶然复杂性: essential / accidental complexity (Brooks); 同生性: connascence; 童子军规则: the Boy Scout Rule; 技术债象限: Technical Debt Quadrant; 聪明的混蛋: brilliant jerks
+
+Rules for the aposd posts:
+
+- The English the post already quotes from the book (the blockquotes and a few short phrases) stays exactly as it is.
+- Keep the author's hedges: 往往 often, 大概 probably, 多半 most likely, 之一 one of, 有些 some, 未必 not necessarily. Each was checked against the book; dropping one changes what the book is said to claim.
+
 ## Other
 
 - 天文晨光 / 航海晨光 / 民用晨光: astronomical twilight / nautical twilight / civil twilight
