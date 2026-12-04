@@ -95,6 +95,12 @@ const punctFaces = [
       `src:url(${url}) format("woff2");unicode-range:U+00B7,U+2014,U+2018-2019,U+201C-201D,U+2026}`,
   )
   .join('');
+
+// Visit counts: GoatCounter, which sets no cookies and keeps no personal data. Production builds only, so `astro dev`,
+// which also serves the drafts, never loads the script; the script itself skips localhost, so `astro preview` counts
+// nothing either. The script is a fixed version checked against its published hash; to move to a newer one, take the
+// file name and the hash together from https://www.goatcounter.com/help/countjs-versions.
+const goatcounter = import.meta.env.PROD && SITE.goatcounter ? `https://${SITE.goatcounter}.goatcounter.com/count` : null;
 ---
 <!doctype html>
 <html lang={LANG[locale]}>
@@ -194,5 +200,15 @@ const punctFaces = [
     </script>
     <slot name="scripts" />
     <link rel="stylesheet" href={notoSerifSc} />
+    {goatcounter && (
+      <script
+        is:inline
+        async
+        src="https://gc.zgo.at/count.v5.js"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+        crossorigin="anonymous"
+        data-goatcounter={goatcounter}
+      ></script>
+    )}
   </body>
 </html>

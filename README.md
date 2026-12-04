@@ -37,7 +37,7 @@ src/content/drafts/            草稿（不进仓库，只在 npm run dev 里显
 src/pages/                     路由：中文版的首页、文章、栏目、归档、标签、About、404、RSS
 src/pages/en/                  路由：英文版的同一套页面
 src/views/                     页面内容：每个页面只写一份，中文和英文路由共用
-src/layouts/BaseLayout.astro   页面骨架：<head>（SEO、Open Graph、hreflang、字体）、页眉、页脚、主题切换
+src/layouts/BaseLayout.astro   页面骨架：<head>（SEO、Open Graph、hreflang、字体）、页眉、页脚、主题切换、访问统计脚本
 src/components/                页眉（语言切换）、文章列表、目录瀑布图、标签等组件
 src/lib/                       数据整理：文章和它的英文版、栏目（categories.ts）、阅读时长、坐标轴、日期格式；界面文字（ui.ts）
 src/plugins/                   Markdown 插件和代码高亮主题（构建时运行）
@@ -255,6 +255,17 @@ npm run translate -- ddia-05 --from <文件>   # 用文件里的译文代替 API
 2. 推送到 `main` 分支后，`.github/workflows/deploy.yml` 会用官方的 `withastro/action` 安装依赖、构建并发布。也可以在 Actions 页面手动运行。
 
 每个页面都带有标题、描述、canonical 地址和 Open Graph 信息；RSS 在 `/rss.xml`，sitemap 在 `/sitemap-index.xml`。
+
+## 访问统计
+
+访问数用 [GoatCounter](https://www.goatcounter.com/) 统计，它不用 cookie，也不收集个人信息。统计页是 <https://weiguang2099.goatcounter.com>，要登录才能看；页面上不显示任何数字。
+
+- 站点代码 `weiguang2099` 写在 `src/lib/site.ts` 的 `SITE.goatcounter` 里，改成空字符串就不再加载统计脚本。
+- 只有构建出来的站点加载统计脚本，`npm run dev`（会显示草稿）不加载；GoatCounter 的脚本在 localhost 上也不计数，所以 `npm run preview` 不会留下记录。
+- 每页记的是它 canonical 地址的路径：中文版 `/posts/x/` 和英文版 `/en/posts/x/` 分开记，不存在的地址都记成 `/404.html`。
+- 想让自己的浏览器不计入，打开一次 <https://weiguang-2099.github.io/#toggle-goatcounter>，提示里写着 DISABLED 就好了；再打开一次恢复计数。这个开关存在浏览器里，换浏览器或清掉网站数据后要重新开。
+- 开了广告拦截的读者不会被计入，数字适合看趋势、比较文章之间的高低，不等于实际人数。
+- 脚本固定用 `count.v5.js`，带完整性校验（SRI）：地址上的文件一旦被换掉，浏览器就拒绝执行。要换新版本时，从 GoatCounter 的 [count.js 版本说明](https://www.goatcounter.com/help/countjs-versions) 里同时换文件名和 hash（在 `src/layouts/BaseLayout.astro`）。
 
 ## 字体
 
