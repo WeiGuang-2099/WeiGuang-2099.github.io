@@ -55,7 +55,7 @@ The last two rules require running tshark, so they are only counted among candid
 
 That left 1,299 rows: 1,088 answerable directly, and 211 that require the model to ask for clarification.
 
-A training set built this way tests "seen parts, unseen combinations" — not unseen fields, operators, or values. The protocol has carried that sentence throughout, and the results page does too.
+A training set built this way tests "unseen compositions of seen atoms" — not unseen fields, operators, or values. The protocol has said so throughout, and the results page says it too.
 
 Two pitfalls here:
 
