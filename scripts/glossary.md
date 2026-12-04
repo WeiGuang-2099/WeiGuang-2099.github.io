@@ -116,6 +116,29 @@ Rules for the aposd posts:
 - The English the post already quotes from the book (the blockquotes and a few short phrases) stays exactly as it is.
 - Keep the author's hedges: 往往 often, 大概 probably, 多半 most likely, 之一 one of, 有些 some, 未必 not necessarily. Each was checked against the book; dropping one changes what the book is said to claim.
 
+## DFilterForge terms
+
+The dfilterforge-retro posts look back on the author's project DFilterForge: an LLM writes a Wireshark display filter from a plain-English request, and a pinned tshark 4.6.8 checks it on synthetic captures. The project's repository, README and site are in English, and the posts render its terms in Chinese. Use the project's own English for them; these entries override the senses given for other posts above.
+
+- DFilterForge 复盘 0N：…… in a title: "DFilterForge Retrospective 0N: ...". 总览: Overview. 复盘系列: the retrospective series; 工程清单篇: the engineering checklist post.
+- 显示过滤器: display filter; 抓包 / 合成的抓包: capture / synthetic captures; 探针 / 探针抓包: probe / probe capture; 帧: frame; 包: packet; witness 包: witness packets; 标签: labels; 验证器: verifier; 打分 / 打分器: scoring / the scorer; 固定版本的 tshark: a pinned tshark.
+- 证伪: disprove, the project's own word (its Disproof Reel); 证伪它的包 / 帧: the packet / frame that disproves it. Never "falsify". 和标签不一致的帧 / 不一致帧: frames that disagree with the labels.
+- strong exact, silent-wrong, invalid, shortcut, ready and runner stay in English, as the posts write them.
+- 变异体: mutant; 单点变异 / 单点变异体: single-site mutation / single-site mutant; 近似错误: near miss; 存活: survive (a survivor); 豁免: waiver; 门禁: gate (the CI check); 门槛 / 比例门槛: threshold / a ratio threshold.
+- 意图结构 / 带类型的意图结构: typed intent (the answer form, also called typed intent IR), never "intent structure"; 标准 IR / 标准写法的 IR: the canonical IR; 基准: the benchmark (the case suite; 基线 is the baseline, the hosted-model test run); 基准帧: benchmark frames; 直接写过滤器: writing the filter directly; 答案形式: answer form; 字段目录: field catalog; 字段检索: field retrieval; 条件 C1–C4: conditions; 托管模型: hosted model; 基座模型: base model; 前沿模型: frontier model; 槽位: slot.
+- 修复轮: repair round; 反例 / 反例卡片 / 卡片: counterexample / counterexample card / card; 臂: arm. The three arms: 附反例: counterexample; 只说“错了”: bare (the model is told only that its filter was wrong); 原样重发: resample (the same prompt sent again).
+- 开发集 / 测试集 / 训练集: dev split / test split / training set; 冻结: freeze, frozen; 冻结记录: freeze record; 清单 of a prompt set or a run: manifest (工程清单 is the engineering checklist); 登记 / 登记过的: register / registered; 读法: reading (按登记的读法: by the registered rule); 主比较: primary comparison; 事后: post hoc; 头条数字: headline numbers; 消融: ablation.
+- 区间: interval; 区间排除 0: the interval excludes 0; 不一致的 case: discordant cases; 按 case 配对 / 合并: paired by case / pooled by case; 有结论: conclusive; 读不出（结论 / 差别）: inconclusive, no difference reads; 增益: a gain (a registered reading); 显著: significant.
+- 评测: evaluation (评测协议: evaluation protocol); 限流: rate limiting; 裁判: judge (让 LLM 当裁判: LLM as a judge); 种子: seed; 出处: provenance (每个数字都有出处: every number has a source).
+- 熔断器: circuit breaker; 缩到零: scale to zero; 抢占: preemption; 数据面: data plane; 逐字节相同: byte-identical.
+- 按需起停 (GPUs): on demand, starting and stopping GPUs on demand; it is not 缩到零. 翻转的 case: flipped cases. 基准模型 (qwen3-32b in the bake-off): the anchor model; 对比赛: the bake-off. 评审 / LLM 评审: the judge / the LLM judge. 训练目标, what each training row teaches: training targets (not the loss).
+
+Rules for the dfilterforge-retro posts:
+
+- Keep every number, interval, count, date, model name, item id (mei-1038), condition (C1–C4), file name, error code and commit hash exactly as written. Amounts stay in USD.
+- Keep the author's hedges (多半 most likely, 大概 probably, 几乎 almost, 之一 one of, 有些 some) and never make a claim stronger than the Chinese.
+- Text the posts quote from the English site or repository (page titles, labels, the lines of a card) stays exactly as it is.
+
 ## Other
 
 - 天文晨光 / 航海晨光 / 民用晨光: astronomical twilight / nautical twilight / civil twilight
