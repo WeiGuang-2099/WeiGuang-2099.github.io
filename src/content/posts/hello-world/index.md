@@ -75,6 +75,7 @@ tags: ["meta", "typography"]
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CATEGORY_IDS } from './lib/categories';
 import { withInlinedSvgs } from './lib/inlined-svgs';
 import { postId, SHOW_DRAFTS } from './lib/post-files';
 
@@ -94,6 +95,9 @@ const posts = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    // The category (栏目) the post is listed under: src/lib/categories.ts. Required, so a post never
+    // lands in the wrong one unnoticed.
+    category: z.enum(CATEGORY_IDS),
     tags: z.array(z.string()).default([]),
     // Drafts render in `astro dev` and are left out of production builds.
     draft: z.boolean().default(false),
@@ -124,6 +128,7 @@ export const collections = { posts, translations };
 title: "Hello, World：缉熙与 Dawning"
 description: "博客的第一篇文章：讲讲“缉熙”和“Dawning”这两个名字的由来，顺便当作一份排版样张。"
 pubDate: 2026-10-03
+category: essays
 tags: ["meta", "typography"]
 ---
 ```
