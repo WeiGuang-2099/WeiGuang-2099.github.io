@@ -9,8 +9,8 @@ import { plural } from './format';
 const en = {
   siteName: 'Dawning',
   siteDescription:
-    'Notes by Dawning (缉熙), an AI engineer, on RAG systems, multi-agent orchestration and LLM application engineering.',
-  ogImageAlt: 'Dawning (缉熙): notes on RAG systems, multi-agent orchestration and LLM application engineering',
+    'The blog of Dawning (缉熙): reading notes, design notes and retrospectives on personal projects, and the occasional essay.',
+  ogImageAlt: 'Dawning (缉熙): reading notes, design notes and retrospectives on personal projects, and the occasional essay',
   skipLink: 'Skip to content',
   homeLink: 'Dawning, home',
   mainNav: 'Main',
@@ -60,8 +60,7 @@ const en = {
   },
   about: {
     title: 'About',
-    description:
-      'About Dawning (缉熙), an AI engineer writing about RAG systems, multi-agent orchestration and LLM application engineering.',
+    description: 'About Dawning (缉熙): where the pen name comes from, and what this blog is about.',
   },
   post: {
     status: 'Status',
@@ -101,8 +100,8 @@ export type UIStrings = typeof en;
 
 const zh: UIStrings = {
   siteName: '缉熙',
-  siteDescription: 'AI 工程师缉熙（Dawning）的笔记，关于 RAG 系统、多智能体编排和 LLM 应用工程。',
-  ogImageAlt: '缉熙（Dawning）：关于 RAG 系统、多智能体编排和 LLM 应用工程的笔记',
+  siteDescription: '缉熙（Dawning）的博客：读书笔记、自己项目的设计和复盘，偶尔写随笔。',
+  ogImageAlt: '缉熙（Dawning）：读书笔记、自己项目的设计和复盘，偶尔写随笔',
   skipLink: '跳到正文',
   homeLink: '缉熙，首页',
   mainNav: '主导航',
@@ -146,7 +145,7 @@ const zh: UIStrings = {
   },
   about: {
     title: '关于',
-    description: '关于缉熙（Dawning）：一名 AI 工程师，写 RAG 系统、多智能体编排和 LLM 应用工程。',
+    description: '关于缉熙（Dawning）：这个笔名的由来，以及这里写些什么。',
   },
   post: {
     status: '状态',
