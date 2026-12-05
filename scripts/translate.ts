@@ -1,5 +1,5 @@
 /**
- * npm run translate: English versions of the Chinese posts, made with the DeepSeek API (README, "英文版").
+ * npm run translate: English versions of the Chinese posts, made with the DeepSeek API (docs/translation.md).
  *
  *   npm run translate                  translate every published post that has no English version yet,
  *                                      bring the English figures up to date, and list the English
@@ -341,7 +341,7 @@ let client: OpenAI | undefined;
 function api(): OpenAI {
   const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) {
-    console.error('DEEPSEEK_API_KEY is not set. Put it in .env (see README, "英文版").');
+    console.error('DEEPSEEK_API_KEY is not set. Put it in .env (see docs/translation.md).');
     process.exit(1);
   }
   // A whole post comes back in one streamed reply, which can take several minutes.
