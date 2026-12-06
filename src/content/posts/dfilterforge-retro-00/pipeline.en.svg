@@ -1,0 +1,94 @@
+<!-- English version of pipeline.svg, drawn by hand from source 215f405cbd3c8cea. Its boxes are taller than the Chinese ones so that the English fits at 280px. npm run translate writes this file again when pipeline.svg changes, which would undo that layout: after editing pipeline.svg, redraw this file by hand and update the hash. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="556" style="font-family: var(--font-text, 'Noto Serif SC', 'Songti SC', serif); overflow: visible">
+  <!-- The path of one DFilterForge answer, read top to bottom along a spine at x 24.5. A plain-English
+       request goes to the model, which answers under one of four conditions: a 2 x 2 grid of answer
+       form (a display filter written directly, or a typed intent that code compiles into one) by
+       retrieval (none, or 16 retrieved fields), C1 to C4 (y 30-157). The display filter goes to the
+       pinned tshark 4.6.8, which runs it on three scoring probes; below a divider are four of the
+       protocol's eight outcomes (y 183-386). C4 answers that are silent-wrong or invalid go on to the
+       repair round, one more turn in three arms (y 412-554). The revised answer loops back up the
+       right side (x 96%) into the tshark box and is scored again. A tint fill marks the model's turns,
+       an outline the verifier; the C4 cell and the two repaired outcomes are boxed in ink. Boxes span
+       0-90%; the loop runs in the band to their right. Percentage-placed vertical strokes sit in a
+       translate(-0.5 0) group, so at 300px they fall on whole pixels. All lines are horizontal or
+       vertical, so the arrowheads, drawn in nested svgs at the line ends, hold at any width. No
+       viewBox: text keeps its size. Colors are the site's tokens, with light-theme fallbacks. -->
+
+  <!-- the spine and the loop, drawn first -->
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1">
+    <line x1="24.5" y1="2" x2="24.5" y2="22" />
+    <line x1="24.5" y1="158" x2="24.5" y2="175" />
+    <line x1="24.5" y1="387" x2="24.5" y2="404" />
+    <line x1="90%" y1="483.5" x2="96%" y2="483.5" style="stroke-linecap: square" />
+    <line x1="96%" y1="201.5" x2="90%" y2="201.5" style="stroke-linecap: square" />
+    <g transform="translate(-0.5 0)">
+      <line x1="96%" y1="201.5" x2="96%" y2="483.5" style="stroke-linecap: square" />
+    </g>
+  </g>
+  <g style="fill: var(--ink, #1B222B)">
+    <svg x="24.5" y="30" overflow="visible"><path d="M-3.5 -8H3.5L0 0Z" /></svg>
+    <svg x="24.5" y="183" overflow="visible"><path d="M-3.5 -8H3.5L0 0Z" /></svg>
+    <svg x="24.5" y="412" overflow="visible"><path d="M-3.5 -8H3.5L0 0Z" /></svg>
+    <svg x="90%" y="201.5" overflow="visible"><path d="M8.5 -3.5V3.5L0.5 0Z" /></svg>
+  </g>
+
+  <!-- what travels along the spine and the loop -->
+  <text x="36" y="20" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">a plain-English request</text>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="36" y="175">a display filter</text>
+    <text x="36" y="404">these two, <tspan style="font-family: var(--font-mono, monospace); fill: var(--ink, #1B222B)">C4</tspan> only</text>
+    <svg x="96%" y="0" overflow="visible"><text x="-8" y="404" text-anchor="end">scored again</text></svg>
+  </g>
+
+  <!-- the model answers: 2 x 2 conditions -->
+  <rect x="0.5" y="30.5" width="90%" height="127" style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1" />
+  <text x="12" y="53" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">the model answers</text>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="47%" y="77" text-anchor="middle">no fields</text>
+    <text x="74%" y="77" text-anchor="middle"><tspan style="font-family: var(--font-mono, monospace)">16</tspan> fields</text>
+    <text x="12" y="100">direct filter</text>
+    <text x="12" y="123">typed intent</text>
+    <text x="12" y="148">code compiles the intent into a filter</text>
+  </g>
+  <g text-anchor="middle" style="font-family: var(--font-mono, monospace); font-size: 13px; fill: var(--ink, #1B222B)">
+    <text x="47%" y="100">C1</text>
+    <text x="74%" y="100">C2</text>
+    <text x="47%" y="123">C3</text>
+    <text x="74%" y="123">C4</text>
+  </g>
+  <svg x="74%" y="0" overflow="visible"><rect x="-15.5" y="108.5" width="31" height="20" style="fill: none; stroke: var(--ink, #1B222B); stroke-width: 1" /></svg>
+
+  <!-- tshark scores it: how it runs, then the outcomes -->
+  <rect x="0.5" y="183.5" width="90%" height="203" style="fill: none; stroke: var(--rule-strong, #B1B8BB); stroke-width: 1" />
+  <line x1="0.5" y1="282.5" x2="90%" y2="282.5" style="stroke: var(--rule, #DADDD8); stroke-width: 1" />
+  <text x="12" y="206" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">tshark<tspan dx="6" style="font-family: var(--font-mono, monospace); font-size: 13px; font-weight: 400">4.6.8</tspan></text>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="12" y="228">runs it on three scoring probes</text>
+    <text x="12" y="248">synthetic captures, frames labeled</text>
+    <text x="12" y="268">each ending in <tspan style="font-family: var(--font-mono, monospace)">33</tspan> witness packets</text>
+  </g>
+  <g style="font-family: var(--font-mono, monospace); font-size: 12.5px; fill: var(--ink, #1B222B)">
+    <text x="12" y="304">strong exact</text>
+    <text x="12" y="326">shortcut</text>
+    <text x="12" y="350">silent-wrong</text>
+    <text x="12" y="372">invalid</text>
+  </g>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="114" y="304">matches all three</text>
+    <text x="114" y="326">matches by a shortcut</text>
+    <text x="114" y="350">runs, but disagrees</text>
+    <text x="114" y="372">won’t compile or run</text>
+  </g>
+  <rect x="6.5" y="334.5" width="101" height="45" style="fill: none; stroke: var(--ink, #1B222B); stroke-width: 1" />
+
+  <!-- the repair round: one second turn, three arms -->
+  <rect x="0.5" y="412.5" width="90%" height="142" style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1" />
+  <text x="12" y="435" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">repair round<tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">one more turn</tspan></text>
+  <g style="font-size: 12.5px; fill: var(--ink, #1B222B)">
+    <text x="12" y="458">with a counterexample card</text>
+    <text x="12" y="478" style="fill: var(--muted, #5D6672)">up to three wrong frames, or the error</text>
+    <text x="12" y="500"><tspan style="fill: var(--muted, #5D6672)">control:</tspan> “your filter was incorrect”</text>
+    <text x="12" y="522"><tspan style="fill: var(--muted, #5D6672)">control:</tspan> the first prompt, unchanged</text>
+  </g>
+  <text x="12" y="545" style="font-size: 12.5px; fill: var(--muted, #5D6672)">cards come from an unscored probe</text>
+</svg>

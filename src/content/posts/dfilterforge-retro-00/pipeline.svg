@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="493" style="font-family: var(--font-text, 'Noto Serif SC', 'Songti SC', serif); overflow: visible">
+  <!-- The path of one DFilterForge answer, read top to bottom along a spine at x 24.5. A plain-English
+       request goes to the model, which answers under one of four conditions: a 2 x 2 grid of contract
+       (a display filter, or a typed intent IR that code compiles into one) by retrieval (none, or 16
+       retrieved fields), C1 to C4 (y 30-134). The display filter goes to the pinned tshark 4.6.8, which
+       runs it on three scored probes; below a divider are four of the protocol's eight outcomes
+       (y 160-343). C4 answers that are silent-wrong or invalid go on to the repair round, one second
+       turn in three arms (y 369-491). The repaired answer loops back up the right side (x 96%) into
+       the tshark box and is scored again. A tint fill marks the model's turns, an outline the verifier;
+       the C4 cell and the two repaired outcomes are boxed in ink. Boxes span 0-90%; the loop runs in
+       the band to their right. Percentage-placed vertical strokes sit in a translate(-0.5 0) group, so
+       at 300px they fall on whole pixels. All lines are horizontal or vertical, so the arrowheads,
+       drawn in nested svgs at the line ends, hold at any width. No viewBox: text keeps its size. Colors
+       are the site's tokens, with light-theme fallbacks. -->
+
+  <!-- the spine and the loop, drawn first -->
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1">
+    <line x1="24.5" y1="2" x2="24.5" y2="22" />
+    <line x1="24.5" y1="135" x2="24.5" y2="152" />
+    <line x1="24.5" y1="344" x2="24.5" y2="361" />
+    <line x1="90%" y1="430.5" x2="96%" y2="430.5" style="stroke-linecap: square" />
+    <line x1="96%" y1="178.5" x2="90%" y2="178.5" style="stroke-linecap: square" />
+    <g transform="translate(-0.5 0)">
+      <line x1="96%" y1="178.5" x2="96%" y2="430.5" style="stroke-linecap: square" />
+    </g>
+  </g>
+  <g style="fill: var(--ink, #1B222B)">
+    <svg x="24.5" y="30" overflow="visible"><path d="M-3.5 -8H3.5L0 0Z" /></svg>
+    <svg x="24.5" y="160" overflow="visible"><path d="M-3.5 -8H3.5L0 0Z" /></svg>
+    <svg x="24.5" y="369" overflow="visible"><path d="M-3.5 -8H3.5L0 0Z" /></svg>
+    <svg x="90%" y="178.5" overflow="visible"><path d="M8.5 -3.5V3.5L0.5 0Z" /></svg>
+  </g>
+
+  <!-- what travels along the spine and the loop -->
+  <text x="36" y="20" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">一句英文请求</text>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="36" y="152">一条显示过滤器</text>
+    <text x="36" y="361">只修<tspan dx="4" style="font-family: var(--font-mono, monospace); fill: var(--ink, #1B222B)">C4</tspan><tspan dx="4">下的这两种</tspan></text>
+    <svg x="96%" y="0" overflow="visible"><text x="-8" y="361" text-anchor="end">改完再判一次</text></svg>
+  </g>
+
+  <!-- the model answers: 2 x 2 conditions -->
+  <rect x="0.5" y="30.5" width="90%" height="104" style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1" />
+  <text x="12" y="53" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">模型作答<tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">意图结构由代码编译成过滤器</tspan></text>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="46%" y="77" text-anchor="middle">不附字段</text>
+    <text x="74%" y="77" text-anchor="middle">附<tspan dx="4" style="font-family: var(--font-mono, monospace)">16</tspan><tspan dx="4">个字段</tspan></text>
+    <text x="12" y="100">直接写过滤器</text>
+    <text x="12" y="123">交意图结构</text>
+  </g>
+  <g text-anchor="middle" style="font-family: var(--font-mono, monospace); font-size: 13px; fill: var(--ink, #1B222B)">
+    <text x="46%" y="100">C1</text>
+    <text x="74%" y="100">C2</text>
+    <text x="46%" y="123">C3</text>
+    <text x="74%" y="123">C4</text>
+  </g>
+  <svg x="74%" y="0" overflow="visible"><rect x="-15.5" y="108.5" width="31" height="20" style="fill: none; stroke: var(--ink, #1B222B); stroke-width: 1" /></svg>
+
+  <!-- tshark scores it: how it runs, then the outcomes -->
+  <rect x="0.5" y="160.5" width="90%" height="183" style="fill: none; stroke: var(--rule-strong, #B1B8BB); stroke-width: 1" />
+  <line x1="0.5" y1="239.5" x2="90%" y2="239.5" style="stroke: var(--rule, #DADDD8); stroke-width: 1" />
+  <text x="12" y="183" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">tshark<tspan dx="6" style="font-family: var(--font-mono, monospace); font-size: 13px; font-weight: 400">4.6.8</tspan><tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">在三个计分探针上运行</tspan></text>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="12" y="205">探针是脚本合成的抓包，每帧都有标签</text>
+    <text x="12" y="225">末尾都挂着<tspan dx="4" style="font-family: var(--font-mono, monospace)">33</tspan><tspan dx="4">个 witness 包</tspan></text>
+  </g>
+  <g style="font-family: var(--font-mono, monospace); font-size: 12.5px; fill: var(--ink, #1B222B)">
+    <text x="12" y="261">strong exact</text>
+    <text x="12" y="283">shortcut</text>
+    <text x="12" y="307">silent-wrong</text>
+    <text x="12" y="329">invalid</text>
+  </g>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="116" y="261">三个探针全对上</text>
+    <text x="116" y="283">靠帧号等捷径全对上</text>
+    <text x="116" y="307">能跑，但有探针没对上</text>
+    <text x="116" y="329">编译不过或跑不起来</text>
+  </g>
+  <rect x="6.5" y="291.5" width="101" height="45" style="fill: none; stroke: var(--ink, #1B222B); stroke-width: 1" />
+
+  <!-- the repair round: one second turn, three arms -->
+  <rect x="0.5" y="369.5" width="90%" height="122" style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1" />
+  <text x="12" y="392" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">修复轮<tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">第二轮对话，三种给法</tspan></text>
+  <g style="font-size: 12.5px; fill: var(--ink, #1B222B)">
+    <text x="12" y="415">附反例卡片：至多三个答错的帧，或报错</text>
+    <text x="12" y="437"><tspan style="fill: var(--muted, #5D6672)">对照：</tspan>只说“你的过滤器错了”</text>
+    <text x="12" y="459"><tspan style="fill: var(--muted, #5D6672)">对照：</tspan>把第一轮的 prompt 原样重发</text>
+  </g>
+  <text x="12" y="482" style="font-size: 12.5px; fill: var(--muted, #5D6672)">卡片只取自不计分的反馈探针</text>
+</svg>

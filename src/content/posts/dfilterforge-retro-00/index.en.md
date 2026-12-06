@@ -1,12 +1,14 @@
 ---
 title: "DFilterForge Retrospective 00: Overview"
 description: "DFilterForge has an LLM write a Wireshark display filter from a plain-English request, then checks it with a pinned tshark against synthetic captures. This post is the overview of the retrospective series: it walks through one example end to end, gives the three main sets of numbers and a timeline of more than two months, and points out where the pitfalls cluster, which post covers each of the ten pitfalls most worth reading about, and what remains unfinished."
-sourceHash: "92f6b5479aee3817"
+sourceHash: "c436d8c01c95e54e"
 ---
 
 This is the overview of the DFilterForge retrospective series.
 
 [DFilterForge](https://github.com/WeiGuang-2099/DFilterForge) does this: give an LLM a plain-English request, have it write a Wireshark display filter, then run that filter with a pinned tshark 4.6.8 over several synthetic captures and check whether the packets it selects are right. The project ran from September 3 to November 9. The source code and records cited in this series are all pinned to the commit of November 9[^1].
+
+![A flowchart read from top to bottom. A plain-English request goes into the shaded box where the model answers, which holds a two-by-two table of conditions: the rows are a direct filter and a typed intent, the columns are no fields and 16 fields, and the four cells are C1, C2, C3 and C4, with C4 boxed; code compiles the intent into a filter. A display filter goes down into the unshaded tshark 4.6.8 box: it runs on three scoring probes, synthetic captures with every frame labeled, each ending in 33 witness packets. The lower half of the box lists four outcomes: strong exact, matching all three probes; shortcut, matching via disallowed fields such as frame numbers; silent-wrong, running but disagreeing on a probe; invalid, not compiling or not running; silent-wrong and invalid are boxed. These two, in C4 only, go down into the shaded repair round box: one more turn in three arms, a counterexample card with up to three wrong frames or the error, and two controls, only saying “your filter was incorrect” and resending the first prompt unchanged; cards come from the unscored feedback probe. A line from the right side of the repair round loops back into the tshark box, labeled scored again](./pipeline.en.svg "Figure 1: The path of one answer. The two shaded boxes are the model answering; the unshaded one is tshark scoring. Only C4 answers that are silent-wrong or invalid go to the repair round, and a revised answer is scored again on the same three scoring probes: it counts as repaired only if it becomes strong exact.")
 
 ## What each post covers
 
