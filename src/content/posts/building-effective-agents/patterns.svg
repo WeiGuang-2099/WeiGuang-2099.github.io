@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="779" style="font-family: var(--font-text, 'Noto Serif SC', 'Songti SC', serif); overflow: visible">
+  <!-- The five workflow patterns of Anthropic's Building effective agents and its autonomous agent, one per
+       row, stacked so they can be compared. Each row reads left to right, from its input at the left edge
+       to its output at the right edge. The figure is about who decides the path: a solid line is a path
+       fixed in code, a dashed line one the model picks at run time. A tinted box is an LLM call, an
+       outlined box is code (the gate, the aggregator) or the environment. Legend at the top (y 0-48).
+       Prompt chaining (y 62-140): LLM 1, a gate, LLM 2, LLM 3, all solid; failing the gate exits below
+       it. Routing (y 164-265): the router picks one of three calls (dashed). Parallelization
+       (y 289-390): three calls side by side, code aggregates them; the two variants as notes beside
+       the aggregator. Orchestrator-workers (y 414-515): the orchestrator splits the task at run time
+       into LLM 1 to LLM n (dashed), a synthesizer combines their results. Evaluator-optimizer
+       (y 539-622): the generator's answer goes to the evaluator, which accepts it (on to the output)
+       or sends feedback back through the loop below (both dashed). Below a rule, the autonomous agent
+       (y 655-778): the human hands over the task (solid) and may be asked again at a checkpoint
+       (dashed); the LLM acts on the environment (dashed) and the feedback always comes back (solid); the
+       agent stops when the LLM is done (dashed) or when a stopping condition in code ends the loop
+       (solid). Boxes and buses are placed in percentages, so the gaps stretch with the width; the labels
+       fit a 280px wide figure (patterns.en.svg has its own, wider layout for the longer English
+       labels).
+       All lines are horizontal or vertical, so
+       the arrowheads, drawn in nested svgs at the line ends, hold at any width. No viewBox: text keeps
+       its size. Colors are the site's tokens, with light-theme fallbacks. -->
+
+  <!-- legend: who decides the path, and what a box is -->
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1">
+    <line x1="0" y1="8.5" x2="20" y2="8.5" />
+  </g>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1; stroke-dasharray: 4 3">
+    <line x1="0" y1="30.5" x2="20" y2="30.5" />
+  </g>
+  <g style="fill: var(--ink, #1B222B)">
+    <svg x="28" y="8.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="28" y="30.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+  </g>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="36" y="13">代码写定的路径</text>
+    <text x="36" y="35">模型运行时选的路径</text>
+  </g>
+  <svg x="100%" y="0" overflow="visible">
+    <rect x="-19.5" y="2.5" width="19" height="12" style="fill: none; stroke: var(--rule-strong, #B1B8BB); stroke-width: 1" />
+    <rect x="-19.5" y="24.5" width="19" height="12" style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1" />
+    <g text-anchor="end" style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+      <text x="-27" y="13">代码或环境</text>
+      <text x="-27" y="35">LLM 调用</text>
+    </g>
+  </svg>
+  <line x1="0" y1="48.5" x2="100%" y2="48.5" style="stroke: var(--rule, #DADDD8); stroke-width: 1" />
+
+  <!-- prompt chaining: input, LLM 1, gate, LLM 2, LLM 3, output; failing the gate exits -->
+  <text x="0" y="76" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">提示词链<tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">prompt chaining</tspan></text>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1">
+    <line x1="0" y1="106.5" x2="11%" y2="106.5" />
+    <line x1="27%" y1="106.5" x2="33%" y2="106.5" />
+    <line x1="43%" y1="106.5" x2="49%" y2="106.5" />
+    <line x1="65%" y1="106.5" x2="71%" y2="106.5" />
+    <line x1="87%" y1="106.5" x2="100%" y2="106.5" />
+  </g>
+  <g style="fill: var(--ink, #1B222B)">
+    <svg x="11%" y="106.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="33%" y="106.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="49%" y="106.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="71%" y="106.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="100%" y="106.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+  </g>
+  <svg x="38%" y="0" overflow="visible">
+    <path d="M0 117.5V131.5H14" style="fill: none; stroke: var(--ink, #1B222B); stroke-width: 1" />
+    <path d="M13.5 128V135L21.5 131.5Z" style="fill: var(--ink, #1B222B)" />
+    <text x="28" y="136" style="font-size: 12.5px; fill: var(--muted, #5D6672)">不通过，退出</text>
+  </svg>
+  <g style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1">
+    <rect x="11%" y="95.5" width="16%" height="22" />
+    <rect x="49%" y="95.5" width="16%" height="22" />
+    <rect x="71%" y="95.5" width="16%" height="22" />
+  </g>
+  <g style="fill: none; stroke: var(--rule-strong, #B1B8BB); stroke-width: 1">
+    <rect x="33%" y="95.5" width="10%" height="22" />
+  </g>
+  <g text-anchor="middle" style="font-size: 13px; fill: var(--ink, #1B222B)">
+    <text x="19%" y="111">LLM 1</text>
+    <text x="38%" y="111">门</text>
+    <text x="57%" y="111">LLM 2</text>
+    <text x="79%" y="111">LLM 3</text>
+  </g>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="0" y="98.5">输入</text>
+    <text x="100%" y="98.5" text-anchor="end">输出</text>
+  </g>
+
+  <!-- routing: the router picks one of three calls (dashed); whichever runs goes to the output -->
+  <text x="0" y="178" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">路由<tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">routing</tspan></text>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1">
+    <line x1="0" y1="227.5" x2="11%" y2="227.5" />
+    <line x1="58%" y1="201.5" x2="66%" y2="201.5" />
+    <line x1="58%" y1="227.5" x2="66%" y2="227.5" />
+    <line x1="58%" y1="253.5" x2="66%" y2="253.5" />
+    <line x1="66%" y1="201.5" x2="66%" y2="253.5" style="stroke-linecap: square" />
+    <line x1="66%" y1="227.5" x2="100%" y2="227.5" />
+  </g>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1; stroke-dasharray: 4 3">
+    <line x1="27%" y1="227.5" x2="34%" y2="227.5" />
+    <line x1="34%" y1="201.5" x2="34%" y2="253.5" />
+    <line x1="34%" y1="201.5" x2="42%" y2="201.5" />
+    <line x1="34%" y1="227.5" x2="42%" y2="227.5" />
+    <line x1="34%" y1="253.5" x2="42%" y2="253.5" />
+  </g>
+  <g style="fill: var(--ink, #1B222B)">
+    <svg x="11%" y="227.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="42%" y="201.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="42%" y="227.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="42%" y="253.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="100%" y="227.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+  </g>
+  <g style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1">
+    <rect x="11%" y="216.5" width="16%" height="22" />
+    <rect x="42%" y="190.5" width="16%" height="22" />
+    <rect x="42%" y="216.5" width="16%" height="22" />
+    <rect x="42%" y="242.5" width="16%" height="22" />
+  </g>
+  <g text-anchor="middle" style="font-size: 13px; fill: var(--ink, #1B222B)">
+    <text x="19%" y="232">路由</text>
+    <text x="50%" y="206">LLM 1</text>
+    <text x="50%" y="232">LLM 2</text>
+    <text x="50%" y="258">LLM 3</text>
+  </g>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="0" y="219.5">输入</text>
+    <text x="100%" y="219.5" text-anchor="end">输出</text>
+  </g>
+  <svg x="34%" y="0" overflow="visible"><text x="-7" y="256.5" text-anchor="end" style="font-size: 12.5px; fill: var(--muted, #5D6672)">只选一条</text></svg>
+
+  <!-- parallelization: three calls run side by side, code aggregates them; the two variants as notes -->
+  <text x="0" y="303" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">并行化<tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">parallelization</tspan></text>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1">
+    <line x1="0" y1="352.5" x2="12%" y2="352.5" />
+    <line x1="12%" y1="326.5" x2="12%" y2="378.5" style="stroke-linecap: square" />
+    <line x1="12%" y1="326.5" x2="20%" y2="326.5" />
+    <line x1="12%" y1="352.5" x2="20%" y2="352.5" />
+    <line x1="12%" y1="378.5" x2="20%" y2="378.5" />
+    <line x1="36%" y1="326.5" x2="44%" y2="326.5" />
+    <line x1="36%" y1="352.5" x2="44%" y2="352.5" />
+    <line x1="36%" y1="378.5" x2="44%" y2="378.5" />
+    <line x1="44%" y1="326.5" x2="44%" y2="378.5" style="stroke-linecap: square" />
+    <line x1="44%" y1="352.5" x2="52%" y2="352.5" />
+    <line x1="75%" y1="352.5" x2="100%" y2="352.5" />
+  </g>
+  <g style="fill: var(--ink, #1B222B)">
+    <svg x="20%" y="326.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="20%" y="352.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="20%" y="378.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="52%" y="352.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="100%" y="352.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+  </g>
+  <g style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1">
+    <rect x="20%" y="315.5" width="16%" height="22" />
+    <rect x="20%" y="341.5" width="16%" height="22" />
+    <rect x="20%" y="367.5" width="16%" height="22" />
+  </g>
+  <g style="fill: none; stroke: var(--rule-strong, #B1B8BB); stroke-width: 1">
+    <rect x="52%" y="341.5" width="23%" height="22" />
+  </g>
+  <g text-anchor="middle" style="font-size: 13px; fill: var(--ink, #1B222B)">
+    <text x="28%" y="331">LLM 1</text>
+    <text x="28%" y="357">LLM 2</text>
+    <text x="28%" y="383">LLM 3</text>
+    <text x="63.5%" y="357">聚合</text>
+  </g>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="0" y="344.5">输入</text>
+    <text x="100%" y="344.5" text-anchor="end">输出</text>
+    <text x="47%" y="328.5">分段：各做一个子任务</text>
+    <text x="47%" y="385.5">投票：同一任务跑几遍</text>
+  </g>
+
+  <!-- orchestrator-workers: the orchestrator decides at run time how many workers and what each does -->
+  <text x="0" y="428" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">协调者-工作者<tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">orchestrator-workers</tspan></text>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1">
+    <line x1="0" y1="477.5" x2="11%" y2="477.5" />
+    <line x1="59%" y1="451.5" x2="64%" y2="451.5" />
+    <line x1="59%" y1="503.5" x2="64%" y2="503.5" />
+    <line x1="64%" y1="451.5" x2="64%" y2="503.5" style="stroke-linecap: square" />
+    <line x1="64%" y1="477.5" x2="69%" y2="477.5" />
+    <line x1="87%" y1="477.5" x2="100%" y2="477.5" />
+  </g>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1; stroke-dasharray: 4 3">
+    <line x1="31%" y1="477.5" x2="37%" y2="477.5" />
+    <line x1="37%" y1="451.5" x2="37%" y2="503.5" />
+    <line x1="37%" y1="451.5" x2="43%" y2="451.5" />
+    <line x1="37%" y1="503.5" x2="43%" y2="503.5" />
+  </g>
+  <g style="fill: var(--ink, #1B222B)">
+    <svg x="11%" y="477.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="43%" y="451.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="43%" y="503.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="69%" y="477.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="100%" y="477.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+  </g>
+  <g style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1">
+    <rect x="11%" y="466.5" width="20%" height="22" />
+    <rect x="43%" y="440.5" width="16%" height="22" />
+    <rect x="43%" y="492.5" width="16%" height="22" />
+    <rect x="69%" y="466.5" width="18%" height="22" />
+  </g>
+  <g style="fill: var(--muted, #5D6672)">
+    <circle cx="51%" cy="471.5" r="1.5" />
+    <circle cx="51%" cy="477.5" r="1.5" />
+    <circle cx="51%" cy="483.5" r="1.5" />
+  </g>
+  <g text-anchor="middle" style="font-size: 13px; fill: var(--ink, #1B222B)">
+    <text x="21%" y="482">协调者</text>
+    <text x="51%" y="456">LLM 1</text>
+    <text x="51%" y="508">LLM n</text>
+    <text x="78%" y="482">综合者</text>
+  </g>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="0" y="469.5">输入</text>
+    <text x="100%" y="469.5" text-anchor="end">输出</text>
+  </g>
+  <svg x="37%" y="0" overflow="visible"><text x="-7" y="506.5" text-anchor="end" style="font-size: 12.5px; fill: var(--muted, #5D6672)">运行时拆分</text></svg>
+
+  <!-- evaluator-optimizer: the evaluator accepts (on to the output) or sends feedback back (loop below) -->
+  <text x="0" y="553" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">评估者-优化者<tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">evaluator-optimizer</tspan></text>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1">
+    <line x1="0" y1="583.5" x2="11%" y2="583.5" />
+    <line x1="31%" y1="583.5" x2="47%" y2="583.5" />
+  </g>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1; stroke-dasharray: 4 3">
+    <line x1="67%" y1="583.5" x2="100%" y2="583.5" />
+    <line x1="63%" y1="594.5" x2="63%" y2="621.5" />
+    <line x1="63%" y1="621.5" x2="15%" y2="621.5" />
+    <line x1="15%" y1="621.5" x2="15%" y2="594.5" />
+  </g>
+  <g style="fill: var(--ink, #1B222B)">
+    <svg x="11%" y="583.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="47%" y="583.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="100%" y="583.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="15%" y="594.5" overflow="visible"><path d="M-3.5 8.5H3.5L0 0.5Z" /></svg>
+  </g>
+  <g style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1">
+    <rect x="11%" y="572.5" width="20%" height="22" />
+    <rect x="47%" y="572.5" width="20%" height="22" />
+  </g>
+  <g text-anchor="middle" style="font-size: 13px; fill: var(--ink, #1B222B)">
+    <text x="21%" y="588">生成器</text>
+    <text x="57%" y="588">评估者</text>
+  </g>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="0" y="575.5">输入</text>
+    <text x="100%" y="575.5" text-anchor="end">输出</text>
+    <text x="39%" y="615" text-anchor="middle">不合格，附反馈</text>
+  </g>
+  <svg x="67%" y="0" overflow="visible"><text x="7" y="575.5" style="font-size: 12.5px; fill: var(--muted, #5D6672)">合格</text></svg>
+
+  <!-- a rule: the workflows above, the agent below -->
+  <line x1="0" y1="638.5" x2="100%" y2="638.5" style="stroke: var(--rule, #DADDD8); stroke-width: 1" />
+
+  <!-- autonomous agent: the LLM loops with the environment until it is done or the stopping condition ends it -->
+  <text x="0" y="669" style="font-size: 14px; font-weight: 500; fill: var(--ink, #1B222B)">自主智能体<tspan dx="8" style="font-size: 12.5px; font-weight: 400; fill: var(--muted, #5D6672)">autonomous agent</tspan></text>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1">
+    <line x1="0" y1="699.5" x2="37.5%" y2="699.5" />
+    <line x1="62.5%" y1="709.5" x2="100%" y2="709.5" />
+  </g>
+  <g style="stroke: var(--ink, #1B222B); stroke-width: 1; stroke-dasharray: 4 3">
+    <line x1="37.5%" y1="709.5" x2="0" y2="709.5" />
+    <line x1="62.5%" y1="699.5" x2="100%" y2="699.5" />
+  </g>
+  <g style="fill: var(--ink, #1B222B)">
+    <svg x="37.5%" y="699.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="0" y="709.5" overflow="visible"><path d="M8.5 -3.5V3.5L0.5 0Z" /></svg>
+    <svg x="100%" y="699.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+    <svg x="100%" y="709.5" overflow="visible"><path d="M-8.5 -3.5V3.5L-0.5 0Z" /></svg>
+  </g>
+  <svg x="50%" y="0" overflow="visible">
+    <line x1="-10.5" y1="715.5" x2="-10.5" y2="755.5" style="stroke: var(--ink, #1B222B); stroke-width: 1; stroke-dasharray: 4 3" />
+    <line x1="10.5" y1="755.5" x2="10.5" y2="715.5" style="stroke: var(--ink, #1B222B); stroke-width: 1" />
+    <g style="fill: var(--ink, #1B222B)">
+      <svg x="-10.5" y="755.5" overflow="visible"><path d="M-3.5 -8.5H3.5L0 -0.5Z" /></svg>
+      <svg x="10.5" y="715.5" overflow="visible"><path d="M-3.5 8.5H3.5L0 0.5Z" /></svg>
+    </g>
+    <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+      <text x="-17" y="741.5" text-anchor="end">行动</text>
+      <text x="17" y="741.5">反馈</text>
+    </g>
+  </svg>
+  <g style="fill: var(--tint, #ECEEEA); stroke: var(--rule-strong, #B1B8BB); stroke-width: 1">
+    <rect x="37.5%" y="693.5" width="25%" height="22" />
+  </g>
+  <g style="fill: none; stroke: var(--rule-strong, #B1B8BB); stroke-width: 1">
+    <rect x="37.5%" y="755.5" width="25%" height="22" />
+  </g>
+  <g text-anchor="middle" style="font-size: 13px; fill: var(--ink, #1B222B)">
+    <text x="50%" y="709">LLM</text>
+    <text x="50%" y="771">环境</text>
+  </g>
+  <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+    <text x="0" y="691.5">人</text>
+    <text x="0" y="727">检查点</text>
+    <text x="100%" y="691.5" text-anchor="end">结束</text>
+  </g>
+  <svg x="62.5%" y="0" overflow="visible">
+    <g style="font-size: 12.5px; fill: var(--muted, #5D6672)">
+      <text x="7" y="691.5">完成</text>
+      <text x="7" y="727">终止条件</text>
+    </g>
+  </svg>
+</svg>
