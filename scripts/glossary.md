@@ -139,6 +139,28 @@ Rules for the dfilterforge-retro posts:
 - Keep the author's hedges (多半 most likely, 大概 probably, 几乎 almost, 之一 one of, 有些 some) and never make a claim stronger than the Chinese.
 - Text the posts quote from the English site or repository (page titles, labels, the lines of a card) stays exactly as it is.
 
+## Agent-engineering terms
+
+The building-effective-agents posts are notes on Anthropic's *Building effective agents* (December 19, 2024, by Erik S. and Barry Zhang) and on Anthropic's later articles about agents. Where a Chinese term renders one of those articles' own terms, use the articles' English; these entries override the senses given for other posts above.
+
+- 智能体工程, the category: Agent engineering. 《Building effective agents》: *Building effective agents*, in italics and with the article's own capitalization (no italics inside a title).
+- 智能体 / 自主智能体 / 智能体系统: agent / autonomous agent / agentic system; 工作流: workflow; 增强型 LLM: the augmented LLM; 构建块: building block; 单次调用: a single LLM call.
+- 提示词链: prompt chaining; 门 / 代码检查点: gate / programmatic check; 路由: routing; 并行化: parallelization; 分段: sectioning; 投票: voting; 协调者-工作者: orchestrator-workers; 协调者 / 工作者 / 综合者: orchestrator / worker / synthesizer; 评估者-优化者: evaluator-optimizer; 生成器 / 评估者: generator / evaluator.
+- 智能体-计算机接口: agent-computer interface (ACI); 人机界面: human-computer interface (HCI); 防呆: poka-yoke; 护栏: guardrails; 沙箱: sandbox; 环境客观事实 / 真实反馈 / Ground Truth: ground truth (from the environment); 终止条件: stopping condition; 检查点: checkpoint; 错误累积: compounding errors; 透明: transparency.
+- 会话: session; harness stays harness; 大脑 / 手: the brain / the hands; 牲畜 / 宠物: cattle / pets; 上下文焦虑: context anxiety; 首字延迟: time to first token (TTFT); 凭证: credentials; 保险库: vault; 代理 (in front of MCP calls): proxy.
+- 子智能体: subagent; 主循环 / 主智能体循环: the main agent loop; 把子智能体折叠回主循环: fold subagents into the main agent loop; 技能: skills; 上下文膨胀: context bloat; 传话游戏: the telephone game; 康威定律: Conway's law; 黄金样例: golden examples; 工具搜索 / 延迟加载: tool search / deferred loading; 写操作闸门 / 审批闸门: write gates / approval gates; 轮数和成本预算: turn and cost budgets.
+- 单人游戏 / 多人游戏: single-player / multiplayer; 渐进式信任授权: earned autonomy; 认知带宽: cognitive bandwidth.
+- 前沿部署工程师 / FDE: forward deployed engineer (FDE), spelled as Anthropic spells it; Dev Eng / 核心研发工程师: development engineer (Dev Eng); “智能体形状”的: agent-shaped; 影子模式: production shadow mode; 爬坡: hillclimbing; 验收标准: acceptance criteria; 签字: sign-off; 领域专家: subject-matter expert (SME).
+- 原文, the article a post discusses: the article (原文说: the article says). 【事实】 / 【观点】 / 【我的判断】: [Fact] / [Opinion] / [My judgment], as in the llm-year reflection.
+- Labels in the figure patterns.svg, kept short for phones: 输入 / 输出: In / Out; 门: Gate; 路由: Router; 聚合: Aggregate; 只选一条: picks one; 运行时拆分: split at run time; 合格: pass; 不合格，附反馈: fail, with feedback; 不通过，退出: fail: exit; 人: Human; 环境: Environment; 行动 / 反馈: action / feedback; 完成: done; 结束: End.
+
+Rules for the building-effective-agents posts:
+
+- Keep every number, percentage, date, model name (Claude Opus 4, Claude Sonnet 4.5 and so on) and article title exactly as written; article titles stay in italics as given.
+- Keep the author's hedges and the line between what an article says (原文说, 文中说) and what the author thinks (我的看法, 我的理解, 我的判断, 我的补充). Never make a claim stronger than the Chinese.
+- English phrases the posts quote from the articles, such as "we delegate goals, not tasks", stay exactly as they are.
+- Post 1's DFilterForge section uses the DFilterForge terms above.
+
 ## Other
 
 - 天文晨光 / 航海晨光 / 民用晨光: astronomical twilight / nautical twilight / civil twilight
