@@ -6,7 +6,9 @@ import { unified } from '@astrojs/markdown-remark';
 
 import remarkReadingTime from './src/plugins/remark-reading-time.ts';
 import remarkFigure from './src/plugins/remark-figure.ts';
-import { rehypeBlockquoteAttribution, rehypeTableWrap, rehypeLatinApostrophe, rehypeChromeLanguage } from './src/plugins/rehype-prose.ts';
+import { rehypeBlockquoteAttribution, rehypeTableWrap, rehypeLatinApostrophe, rehypeChromeLanguage, rehypeSeal } from './src/plugins/rehype-prose.ts';
+import rehypeSectionSpans from './src/plugins/rehype-section-spans.ts';
+import { SITE } from './src/lib/site.ts';
 import { traceLight, traceDark, transformerCodeBlock } from './src/plugins/shiki-trace.ts';
 import { thrift, avdl } from './src/plugins/shiki-langs.ts';
 
@@ -48,7 +50,7 @@ export default defineConfig({
     // remark/rehype pipeline (@astrojs/markdown-remark); .mdx files inherit it through the MDX integration.
     processor: unified({
       remarkPlugins: [remarkReadingTime, remarkFigure],
-      rehypePlugins: [rehypeBlockquoteAttribution, rehypeTableWrap, rehypeLatinApostrophe, rehypeChromeLanguage],
+      rehypePlugins: [rehypeBlockquoteAttribution, rehypeTableWrap, rehypeLatinApostrophe, rehypeChromeLanguage, rehypeSectionSpans, [rehypeSeal, { text: SITE.nameZh }]],
       remarkRehype: {
         // U+21A9 + VS15: the back-reference arrow in text presentation, never as an emoji
         footnoteBackContent: '↩︎',

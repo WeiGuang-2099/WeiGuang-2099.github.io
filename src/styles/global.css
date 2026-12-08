@@ -5,7 +5,8 @@
    durations, counts, section numbers, code). Durations are drawn as dimension lines on a shared axis:
    a post is a span, its reading time a duration, its contents a waterfall of child spans.
    Color: ink on paper for the interface; a colored mark is always data (the category lanes, in mineral
-   pigments), and the one exception is the cinnabar seal that signs the home page.
+   pigments), and the one exception is the cinnabar seal, which signs the home page's inscription and the
+   end of every post.
 
    0. Fonts       (loaded in BaseLayout.astro: @fontsource + the "SC Punct" faces)
    1. Tokens
@@ -35,7 +36,7 @@
   --tint: #ECEEEA;
   --focus: #1B222B;
   --selection: #D2DBDF;
-  /* the seal: identity, not data; used once */
+  /* the seal: identity, not data; only ever as a signature (the home page's inscription, a post's end) */
   --seal: #B23A2C;
   --seal-ink: #FBF8F3;
 
@@ -193,7 +194,7 @@ em, i, cite { font-synthesis-style: none; }
 .site-name {
   display: inline-flex; align-items: baseline; gap: 10px; padding-block: 12px;
   font: 600 19px/20px var(--font-text); letter-spacing: 0.005em; color: var(--ink); text-decoration: none;
-  margin-right: auto;
+  margin-right: auto; white-space: nowrap;
 }
 .site-name-zh { font: 400 15px/20px var(--cjk-serif); letter-spacing: 0.12em; color: var(--muted); }
 /* links carry 6px side padding (wider targets); the list margin keeps text aligned to the grid */
@@ -206,6 +207,14 @@ em, i, cite { font-synthesis-style: none; }
 .site-nav a:hover { color: var(--ink); }
 .site-nav a:focus-visible { outline-offset: -4px; }
 .site-nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--ink); }
+/* the English labels are longer: with six categories they fit one row only at the full container width,
+   and with a tighter gap (below 1280px they take their own row, see Responsive) */
+/* range syntax, so a fractional width between 1279px and 1280px (page zoom) falls in one of the two cases */
+@media (width >= 1280px) {
+  html[lang="en"] .site-header .container { column-gap: 24px; }
+  html[lang="en"] .site-nav ul { column-gap: 14px; margin-inline: -5px; }
+  html[lang="en"] .site-nav a { padding-inline: 5px; }
+}
 
 .site-footer { border-top: 1px solid var(--rule); margin-top: 120px; }
 .site-footer .container {
@@ -525,28 +534,85 @@ html:not(.js) .theme-toggle { display: none; }
 .bar-stack { display: flex; background: none; }
 .bar-stack span { flex: var(--v) 1 0%; min-width: 2px; background: linear-gradient(var(--lane), var(--lane)) left center / 100% 3px no-repeat; }
 
-/* post header */
-.post-head h1 { font-size: 40px; line-height: 1.35; text-wrap: balance; }
+/* post header: the category the post is filed under, headed like its block on the home page; the title;
+   the abstract, set like the 摘要 of a Chinese journal (kai for Chinese, the italic for Latin); then the
+   post itself drawn as one span, cut into its sections (the chain), above its attributes. A post sets
+   all of it on the centre line, like a chapter opening in a printed book (.opener, below); the about and
+   404 pages share the type but keep the text edge. */
+.post-cat { display: flex; justify-content: center; margin-bottom: 30px; }
+.post-cat .cat-link { gap: 11px; font-size: 16px; line-height: 24px; }
+.post-cat .sw { width: 12px; height: 12px; }
+.post-head h1 { font-size: 46px; line-height: 1.3; letter-spacing: 0.01em; text-wrap: balance; }
 /* the 404 page says it in both languages: the English line under the Chinese one */
-.h1-alt { display: block; margin-top: 4px; font-size: 0.6em; font-weight: 400; line-height: 1.3; color: var(--muted); }
-.post-head h1:lang(en) { line-height: 1.15; letter-spacing: -0.01em; }
-.post-head .dek { margin-top: 18px; font-size: 19px; line-height: 1.8; color: var(--muted); max-width: 36em; }
-.post-head .dek:lang(en) { line-height: 1.55; }
+.h1-alt { display: block; margin-top: 4px; font-size: 0.6em; font-weight: 400; line-height: 1.3; letter-spacing: 0; color: var(--muted); }
+.post-head h1:lang(en) { line-height: 1.12; letter-spacing: -0.012em; }
+.post-head .dek {
+  margin-top: 22px; max-width: 34em;
+  font-family: var(--font-quote); font-size: 19.5px; line-height: 1.85; color: var(--muted);
+}
+.post-head .dek:lang(en) { font-style: italic; line-height: 1.55; }
+.opener { text-align: center; }
+.opener h1 { font-size: 48px; }
+/* Chinese lines justified with the last one centred, as a centred paragraph is set in a book; Latin
+   lines centred, ragged on both sides */
+.opener .dek { margin: 28px auto 0; max-width: 30em; text-align: justify; text-align-last: center; }
+.opener .dek:lang(en) { text-align: center; }
+
+/* the chain: the post's span across the column, on the post's own scale (the full width is its whole
+   reading time), cut where its top-level sections start. Each piece is a dimension line in the
+   category's pigment, numbered like its heading when the number fits. Pointing at a piece names the
+   section; clicking it goes there. */
+/* the chain and the rules under the section headings share one width, so their pieces line up down the
+   page; the lane on their right holds the durations */
+.sheet { --chain-label: 76px; }
+.post-span { display: flex; align-items: flex-end; margin-top: 44px; }
+.chain { position: relative; flex: none; width: calc(100% - var(--chain-label)); height: 32px; }
+/* the part before the first section (the opening paragraphs): the bare line, from the post's start tick */
+.chain::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 11px;
+  border-left: 1px solid var(--lane);
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) left center / 100% 1px no-repeat;
+}
+.chain-piece {
+  position: absolute; top: 0; bottom: 0; left: var(--start); width: var(--len); min-width: 3px;
+  color: var(--muted); text-decoration: none;
+  /* a number shows only while its piece is wide enough to hold it (narrow screens drop the short ones) */
+  container-type: inline-size;
+}
+.chain-piece::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 11px;
+  border-inline: 1px solid var(--lane);
+  background: linear-gradient(var(--lane), var(--lane)) left center / 100% 3px no-repeat;
+}
+.chain-n {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  font: 400 11.5px/14px var(--font-mono); font-variant-numeric: tabular-nums;
+}
+@container (width < 9px) { .chain-n { visibility: hidden; } }
+@container (width < 16px) { .chain-n.n2 { visibility: hidden; } }
+.chain-piece:hover { color: var(--ink); }
+.chain-piece:hover::after { border-color: var(--ink); background-image: linear-gradient(var(--ink), var(--ink)); }
+.chain-total { flex: 1; text-align: right; font: 500 13px/11px var(--font-mono); color: var(--ink); white-space: nowrap; }
+.is-draft .chain-piece::after {
+  background: repeating-linear-gradient(to right, var(--lane) 0 4px, transparent 4px 7px) left center / 100% 3px no-repeat;
+}
 
 /* attribute row: key/value pairs, like span attributes */
 .attrs {
   display: flex; flex-wrap: wrap; gap: 14px 52px;
-  margin-top: 34px; padding-block: 16px 17px;
-  border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule);
+  margin-top: 22px; padding-block: 15px 17px;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
 }
 .attrs dt { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
 .attrs dd { margin-top: 5px; display: flex; align-items: center; gap: 10px; font: 400 14.5px/24px var(--font-mono); }
 .attrs .tags { font-size: 14px; gap: 4px 18px; }
 .attrs .tag { color: var(--ink); }
 .attrs .attr-link { font: 400 16px/24px var(--font-text); }
-.attrs .cat-link { font-size: 16px; line-height: 24px; }
 .attrs .links { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; list-style: none; font: 400 16px/24px var(--font-text); }
-/* the post's span from the home list: same minute scale, drawn as the same dimension line */
+/* a post's attributes stand on the centre line too, under the chain, closed by a rule */
+.opener .attrs { justify-content: center; gap: 10px 44px; margin-top: 20px; padding: 0 0 26px; border-top: 0; }
+.opener .attrs dd, .opener .attrs .tags { justify-content: center; }
+/* a post's span on the lists' shared minute scale, drawn as the same dimension line (previous / next) */
 .minibar {
   position: relative; display: inline-block; flex: none; width: 96px; height: 11px;
   background: linear-gradient(var(--rule-strong), var(--rule-strong)) left center / 100% 1px no-repeat;
@@ -657,6 +723,10 @@ html:not(.js) .theme-toggle { display: none; }
   text-decoration: underline; text-decoration-color: var(--link-line); text-decoration-thickness: 1px; text-underline-offset: 5px;
 }
 .post-nav a:hover, .post-nav a:hover .seg { text-decoration-color: var(--ink); }
+/* under each title: its date and its span, as in the post's row on the home page */
+.post-nav-meta { display: flex; align-items: center; gap: 10px; margin-top: 4px; font: 400 13px/20px var(--font-mono); color: var(--muted); }
+.post-nav-meta .num { color: var(--ink); }
+.post-nav-next .post-nav-meta { justify-content: flex-end; }
 
 /* About: the signature */
 .motto { margin-top: 40px; }
@@ -684,20 +754,68 @@ html:not(.js) .theme-toggle { display: none; }
 .prose h2 + h3, .prose h3 + h4 { margin-top: 1.1em; }
 .prose :is(h2, h3, h4, h5, h6) { scroll-margin-top: 24px; }
 
-/* section numbers (posts only): 1, 1.1, 1.1.1, the numbers the contents rail shows. They hang in
-   the left margin, so headings keep the text edge; an inline block sits on the heading's baseline. */
+/* section numbers (posts only): 1, 1.1, 1.1.1, the numbers the contents rail and the chain show. The
+   numbers of subsections hang in the left margin, so their headings keep the text edge; an inline block
+   sits on the heading's baseline. A number longer than the margin (10.1.2) grows to the left, away from
+   the heading. */
 .numbered { counter-reset: h2; }
 .numbered h2:not(.sr-only) { counter-increment: h2; counter-reset: h3; }
 .numbered h3 { counter-increment: h3; counter-reset: h4; }
 .numbered h4 { counter-increment: h4; }
-.numbered :is(h2:not(.sr-only), h3, h4)::before {
+.numbered :is(h3, h4)::before {
   display: inline-block; width: var(--hang); margin-left: calc(var(--hang) * -1); padding-right: 18px;
-  text-align: right;
+  text-align: right; white-space: nowrap; direction: rtl;
   font: 400 14px/1 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums;
 }
-.numbered h2:not(.sr-only)::before { content: counter(h2); }
 .numbered h3::before { content: counter(h2) "." counter(h3); }
 .numbered h4::before { content: counter(h2) "." counter(h3) "." counter(h4); }
+/* a section opens on the centre line, like the post: its number above the heading, written in a
+   practice-grid cell like the name on the home page (a frame, and the dash-dot guides running in from
+   its edges, stopping short of the digits). The inner size is odd, so the 1px guides fall on whole
+   pixels. The margin is set on the bare selector so that .prose > :first-child still wins when a post
+   opens with a heading. */
+.numbered h2 { margin-top: 2.6em; text-align: center; }
+.numbered h2:not(.sr-only)::before {
+  content: counter(h2);
+  --cell-n: 41px;
+  --guide: var(--rule-strong);
+  /* a guide from the centre out: clear past the digits, a dot, a gap, then the dash to the frame */
+  --guide-y: transparent 0 9px, var(--guide) 9px 10px, transparent 10px 12px, var(--guide) 12px;
+  --guide-x: var(--guide-y);
+  display: block; width: var(--cell-n); height: var(--cell-n); margin: 0 auto 16px;
+  border: 1px solid var(--muted);
+  font: 400 16px var(--font-mono); line-height: calc(var(--cell-n) - 2px); font-variant-numeric: tabular-nums;
+  text-align: center; color: var(--ink);
+  background:
+    linear-gradient(to top, var(--guide-y)) center top / 1px 50% no-repeat,
+    linear-gradient(to bottom, var(--guide-y)) center bottom / 1px 50% no-repeat,
+    linear-gradient(to left, var(--guide-x)) left center / 50% 1px no-repeat,
+    linear-gradient(to right, var(--guide-x)) right center / 50% 1px no-repeat;
+}
+/* from the tenth section on the number has two digits, so the guides across stop further out */
+.numbered > h2:nth-of-type(n+10)::before { --guide-x: transparent 0 11px, var(--guide) 11px 12px, transparent 12px 14px, var(--guide) 14px; }
+/* under each section heading, the chain from under the title again, with this section's piece drawn in:
+   where it starts in the post and how much of it it takes; its reading time stands in the lane on the
+   right (data from src/plugins/rehype-section-spans.ts). Read down the page, the pieces step from left
+   to right. */
+.numbered h2[data-span] { position: relative; padding-bottom: 21px; }
+.numbered h2[data-span]::after {
+  --piece-end: calc(var(--start) + var(--len));
+  --w: calc(100% - var(--chain-label));
+  content: attr(data-span);
+  position: absolute; left: 0; right: 0; bottom: 0; height: 11px;
+  font: 400 12px/11px var(--font-mono); letter-spacing: 0; text-align: right; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  background:
+    /* the piece's end ticks */
+    linear-gradient(to right, transparent var(--start), var(--lane) var(--start), var(--lane) calc(var(--start) + 1px),
+      transparent calc(var(--start) + 1px), transparent calc(var(--piece-end) - 1px), var(--lane) calc(var(--piece-end) - 1px),
+      var(--lane) var(--piece-end), transparent var(--piece-end)) left top / var(--w) 11px no-repeat,
+    /* the piece's band */
+    linear-gradient(to right, transparent var(--start), var(--lane) var(--start), var(--lane) var(--piece-end), transparent var(--piece-end)) left center / var(--w) 3px no-repeat,
+    /* the rest of the post, as the bare line */
+    linear-gradient(var(--rule-strong), var(--rule-strong)) left center / var(--w) 1px no-repeat;
+}
 
 .prose ul, .prose ol { margin: 0 0 1.1em; padding-left: 1.6em; }
 .prose li + li { margin-top: 0.35em; }
@@ -820,6 +938,17 @@ html:not(.js) .copy { display: none; }
 /* back-reference: text-presentation arrow (VS15 in the markup), drawn by the CJK face, padded target */
 .footnotes .data-footnote-backref { margin-left: 2px; padding: 0.4em; text-decoration: none; font-family: var(--cjk-serif); }
 
+/* the signature: the home page's seal, pressed on the centre line at the end of the text (rehypeSeal
+   in src/plugins/rehype-prose.ts), before the footnotes. A draft is not signed yet: its seal is only
+   outlined, dashed like every other unfinished mark. */
+.prose .sign { display: flex; justify-content: center; margin: 3em 0 0; line-height: 1; }
+.sign .seal { writing-mode: vertical-rl; padding: 6px 4px; font-size: 15px; letter-spacing: 0.1em; }
+.is-draft .sign .seal { color: var(--muted); background: none; box-shadow: none; outline: 1px dashed var(--rule-strong); outline-offset: -1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sign.unstamped .seal { opacity: 0; }
+  .sign.stamped .seal { animation: stamp 420ms cubic-bezier(0.3, 0.7, 0.2, 1) 120ms both; }
+}
+
 /* long unbroken strings (bare URLs, snake_case identifiers, long tags or titles without spaces) inside
    inline blocks, flex and grid items: `anywhere` also lowers their min-content width, so they wrap */
 .seg, .prose a, .prose :not(pre) > code, .toc-link .t, .tag, .tag-name, .page-head h1, .post-desc, .dek { overflow-wrap: anywhere; }
@@ -834,6 +963,11 @@ html:not(.js) .copy { display: none; }
   .bar, .bar-stack span, .mix-bar span, .minibar::after, .toc-link .track::after, .sw, .seal {
     forced-color-adjust: none; background: CanvasText; border-color: CanvasText;
   }
+  /* the chain keeps its drawing (line, band and ticks), so the cuts between sections stay visible */
+  .chain::before, .chain-piece::after { forced-color-adjust: none; border-color: CanvasText; }
+  .numbered h2[data-span]::after { forced-color-adjust: none; --lane: CanvasText; --rule-strong: GrayText; color: CanvasText; }
+  .chain::before { background: linear-gradient(CanvasText, CanvasText) left center / 100% 1px no-repeat; }
+  .chain-piece::after { background: linear-gradient(CanvasText, CanvasText) left center / 100% 3px no-repeat; }
   .seal { color: Canvas; }
   .minibar { forced-color-adjust: none; background: linear-gradient(CanvasText, CanvasText) left center / 100% 1px no-repeat; }
   .toc-link[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
@@ -841,7 +975,13 @@ html:not(.js) .copy { display: none; }
 }
 /* the hanging margin needs room left of the container: below this width the numbers move inline */
 @media (max-width: 1279px) {
-  .numbered :is(h2:not(.sr-only), h3, h4)::before { width: auto; margin-left: 0; padding-right: 0; margin-right: 0.75em; }
+  .numbered :is(h3, h4)::before { width: auto; margin-left: 0; padding-right: 0; margin-right: 0.75em; direction: ltr; }
+}
+@media (900px <= width < 1280px) {
+  /* the English navigation takes its own row under the name and the tools, as both editions do below 900px */
+  html[lang="en"] .site-header .container { flex-wrap: wrap; row-gap: 0; padding-block: 6px 0; min-height: 0; }
+  html[lang="en"] .site-nav { order: 3; width: 100%; }
+  html[lang="en"] .site-nav a { padding-block: 10px; }
 }
 @media (max-width: 1239px) {
   .article-layout { grid-template-columns: minmax(0, 1fr) 260px; column-gap: 48px; }
@@ -910,19 +1050,31 @@ html:not(.js) .copy { display: none; }
   .page-dek { font-size: 16.5px; }
 
   .article-layout { padding-top: 32px; }
-  .post-head h1 { font-size: 29px; line-height: 1.38; }
-  .post-head .dek { margin-top: 12px; font-size: 17px; }
-  .attrs { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin-top: 24px; padding-block: 14px; }
+  .post-cat { margin-bottom: 18px; }
+  .post-cat .cat-link { font-size: 15px; }
+  .post-head h1 { font-size: 30px; line-height: 1.38; }
+  .post-head .dek { margin-top: 14px; font-size: 17.5px; line-height: 1.8; }
+  .sheet { --chain-label: 64px; }
+  .post-span { margin-top: 30px; }
+  .chain-total { font-size: 12px; }
+  .numbered h2[data-span]::after { font-size: 11px; }
+  .attrs { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin-top: 18px; padding-block: 14px; }
   .attrs > div { display: contents; }
   .attrs dt { font-size: 14px; line-height: 24px; }
   .attrs dd { margin-top: 0; font-size: 14px; line-height: 24px; }
   .attrs .tags { font-size: 13.5px; }
+  /* a post's pairs stack on the centre line, each name over its value */
+  .opener .attrs { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 22px; }
+  .opener .attrs > div { display: block; }
+  .opener .attrs dd { margin-top: 2px; }
   .toc-compact { margin-top: 22px; }
   .prose { margin-top: 32px; font-size: 17px; }
   .prose h2 { font-size: 22px; margin-top: 2em; }
+  .numbered h2 { margin-top: 2.6em; }
   .prose h3 { font-size: 19px; }
   .prose h4 { font-size: 17px; }
-  .numbered :is(h2:not(.sr-only), h3, h4)::before { font-size: 13px; margin-right: 0.6em; }
+  .numbered :is(h3, h4)::before { font-size: 13px; margin-right: 0.6em; }
+  .numbered h2:not(.sr-only)::before { --cell-n: 35px; margin-bottom: 12px; font-size: 14px; }
   .prose blockquote { padding-left: 1.5em; }
   .prose blockquote p { font-size: 17.5px; }
   .code-block pre { font-size: 13.5px; }
@@ -941,6 +1093,7 @@ html:not(.js) .copy { display: none; }
   .figure-body { padding: 20px var(--gutter); }
   .post-nav { grid-template-columns: 1fr; margin-top: 52px; }
   .post-nav-next { grid-column: auto; align-items: flex-start; text-align: left; }
+  .post-nav-next .post-nav-meta { justify-content: flex-start; }
   .motto { margin-top: 28px; }
   .motto blockquote p { font-size: 24px; }
   .motto-gloss { font-size: 17px; }

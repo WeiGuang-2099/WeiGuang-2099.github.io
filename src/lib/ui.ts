@@ -25,6 +25,7 @@ const en = {
   draft: 'Draft',
   empty: 'Nothing published yet.',
   readingTimeOf: 'Reading time: ',
+  categoryOf: 'Category: ',
   tagsLabel: 'Tags',
   listDek: (posts: number, minutes: number, max: number) =>
     `${plural(posts, 'post')}, ${minutes} min of reading. Spans show reading time on a 0 to ${max} min scale.`,
@@ -67,16 +68,14 @@ const en = {
     date: 'Date',
     published: 'Published',
     updated: 'Updated',
-    readingTime: 'Reading time',
-    /** read after the minutes by screen readers ("12 min read"); empty where nothing is added */
-    readSuffix: ' read',
-    category: 'Category',
     tags: 'Tags',
     /** on a translation: where the original is */
     translatedFrom: 'Translated from',
     original: 'the Chinese original',
     contents: 'Contents',
     sections: (n: number) => plural(n, 'section'),
+    /** the tooltip of a section's span in the chain under the title */
+    segment: (n: number, title: string, duration: string) => `Section ${n}: ${title}, ${duration}`,
     tocNote: 'Each span shows where a section starts in the post and how long it takes to read.',
     /** label of the previous/next links, which stay in the post's category */
     more: (category: string) => `More in ${category}`,
@@ -113,6 +112,7 @@ const zh: UIStrings = {
   draft: '草稿',
   empty: '还没有发布文章。',
   readingTimeOf: '阅读时长：',
+  categoryOf: '栏目：',
   tagsLabel: '标签',
   listDek: (posts, minutes, max) => `${posts} 篇，读完约需 ${minutes} min。线段表示阅读时长，刻度 0 到 ${max} min。`,
   home: {
@@ -152,14 +152,12 @@ const zh: UIStrings = {
     date: '日期',
     published: '发布',
     updated: '更新',
-    readingTime: '阅读时长',
-    readSuffix: '',
-    category: '栏目',
     tags: '标签',
     translatedFrom: '译自',
     original: '英文原文',
     contents: '目录',
     sections: (n) => `${n} 节`,
+    segment: (n, title, duration) => `第 ${n} 节：${title}，${duration}`,
     tocNote: '每条线段表示一节从文章的哪里开始、读完要多久。',
     more: (category) => `更多${category}`,
     previous: '上一篇',

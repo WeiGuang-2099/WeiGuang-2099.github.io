@@ -20,6 +20,11 @@
  *   astro.config.mjs) are written in English. In a Chinese post they are set in Chinese, like the rest of
  *   the Chinese edition: 复制 on the copy buttons, 脚注 for the footnotes heading (read by screen
  *   readers), 返回引用 N on the links back from a footnote.
+ *
+ * rehypeSeal
+ *   Signs the post: the seal of the home page, set after the last of the author's text and before the
+ *   footnotes (remark-gfm's <section data-footnotes>), the way a finished piece is signed. It is
+ *   decoration for the eye only (aria-hidden); a draft's seal is drawn unstamped, by global.css.
  */
 import type { Root, Element, ElementContent, Text } from 'hast';
 import { toString } from 'hast-util-to-string';
@@ -100,6 +105,20 @@ export function rehypeLatinApostrophe() {
       (parent as Element).children.splice(index, 1, ...parts);
       return [SKIP, index + parts.length];
     });
+  };
+}
+
+export function rehypeSeal(options: { text: string }) {
+  return function (tree: Root) {
+    const sign: Element = {
+      type: 'element',
+      tagName: 'div',
+      properties: { className: ['sign'], ariaHidden: 'true' },
+      children: [{ type: 'element', tagName: 'span', properties: { className: ['seal'] }, children: [{ type: 'text', value: options.text }] }],
+    };
+    const notes = tree.children.findIndex((node) => node.type === 'element' && node.tagName === 'section' && 'dataFootnotes' in node.properties);
+    if (notes === -1) tree.children.push(sign);
+    else tree.children.splice(notes, 0, sign);
   };
 }
 
