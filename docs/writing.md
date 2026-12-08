@@ -33,7 +33,7 @@ lang: zh-CN
 | `description` | string | 必填 | 摘要，同时作为页面的 meta description。 |
 | `pubDate` | 日期 | 必填 | 发布日期，写成 `2026-10-03`（同一天有多篇时可以加时间，见表格下面）。 |
 | `updatedDate` | 日期 | 无 | 更新日期，填了才会在文章页显示 “Updated”。 |
-| `category` | string | 必填 | 栏目，五选一：`projects`（作品）、`reading-notes`（读书笔记）、`software-design`（软件设计）、`essays`（随笔）、`retrospectives`（复盘）。漏写或写错时构建会报错，见下面的“栏目”。 |
+| `category` | string | 必填 | 栏目，六选一：`projects`（作品）、`reading-notes`（读书笔记）、`software-design`（软件设计）、`agents`（智能体工程）、`essays`（随笔）、`retrospectives`（复盘）。漏写或写错时构建会报错，见下面的“栏目”。 |
 | `tags` | string[] | `[]` | 标签。每个标签都有自己的页面 `/tags/<标签>/`（小写，空格变 `-`，中文保留）。 |
 | `draft` | boolean | `false` | 草稿只在 `npm run dev` 里显示，不会出现在正式构建的任何页面、RSS 和 sitemap 里。但文件本身仍在公开仓库里，见下面的“草稿”。 |
 | `lang` | string | `zh-CN` | 正文的语言，也决定中文标点和字体的处理方式。`zh-CN` 的文章属于中文版；直接用英文写的文章写 `en`，它属于英文版，发布在 `/en/posts/<slug>/`。 |
@@ -68,6 +68,7 @@ src/content/drafts/my-post/index.md     -> /posts/my-post/（只在 npm run dev 
 | `projects` | 作品 | Projects | 赭石 |
 | `reading-notes` | 读书笔记 | Reading notes | 石青 |
 | `software-design` | 软件设计 | Software design | 汉紫 |
+| `agents` | 智能体工程 | Agent engineering | 石黄 |
 | `essays` | 随笔 | Essays | 墨灰 |
 | `retrospectives` | 复盘 | Retrospectives | 石绿 |
 

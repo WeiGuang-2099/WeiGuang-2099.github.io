@@ -9,7 +9,7 @@
 import { localePath, type Locale } from './i18n';
 import type { PostSummary } from './posts';
 
-export const CATEGORY_IDS = ['projects', 'reading-notes', 'software-design', 'essays', 'retrospectives'] as const;
+export const CATEGORY_IDS = ['projects', 'reading-notes', 'software-design', 'agents', 'essays', 'retrospectives'] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
 export interface Category {
@@ -26,6 +26,8 @@ export const CATEGORIES: Record<CategoryId, Category> = {
   'reading-notes': { name: { zh: '读书笔记', en: 'Reading notes' } },
   // notes on A Philosophy of Software Design first, and other books on software design later
   'software-design': { name: { zh: '软件设计', en: 'Software design' }, upcoming: { zh: '在读', en: 'Now reading' } },
+  // notes on Anthropic's articles about building agents first, and other writing on agent engineering later
+  agents: { name: { zh: '智能体工程', en: 'Agent engineering' } },
   essays: { name: { zh: '随笔', en: 'Essays' } },
   retrospectives: { name: { zh: '复盘', en: 'Retrospectives' }, upcoming: { zh: '整理中', en: 'In progress' } },
 };
