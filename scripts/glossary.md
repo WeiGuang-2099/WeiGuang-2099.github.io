@@ -141,7 +141,7 @@ Rules for the dfilterforge-retro posts:
 
 ## Agent-engineering terms
 
-The building-effective-agents posts are notes on Anthropic's *Building effective agents* (December 19, 2024, by Erik S. and Barry Zhang) and on Anthropic's later articles about agents. Where a Chinese term renders one of those articles' own terms, use the articles' English; these entries override the senses given for other posts above.
+The building-effective-agents posts are notes on Anthropic's *Building effective agents* (December 19, 2024, by Erik S. and Barry Zhang) and on Anthropic's later articles about agents. The multi-agent-research-system post is a note on Anthropic's *How we built our multi-agent research system* (June 13, 2025, by Jeremy Hadfield and others), read against Cognition's posts and several papers. Where a Chinese term renders one of those articles' own terms, use the articles' English; these entries override the senses given for other posts above.
 
 - 智能体工程, the category: Agent engineering. 《Building effective agents》: *Building effective agents*, in italics and with the article's own capitalization (no italics inside a title).
 - 智能体 / 自主智能体 / 智能体系统: agent / autonomous agent / agentic system; 工作流: workflow; 增强型 LLM: the augmented LLM; 构建块: building block; 单次调用: a single LLM call.
@@ -153,13 +153,16 @@ The building-effective-agents posts are notes on Anthropic's *Building effective
 - 前沿部署工程师 / FDE: forward deployed engineer (FDE), spelled as Anthropic spells it; Dev Eng / 核心研发工程师: development engineer (Dev Eng); “智能体形状”的: agent-shaped; 影子模式: production shadow mode; 爬坡: hillclimbing; 验收标准: acceptance criteria; 签字: sign-off; 领域专家: subject-matter expert (SME).
 - 原文, the article a post discusses: the article (原文说: the article says). 【事实】 / 【观点】 / 【我的判断】: [Fact] / [Opinion] / [My judgment], as in the llm-year reflection.
 - Labels in the figure patterns.svg, kept short for phones: 输入 / 输出: In / Out; 门: Gate; 路由: Router; 聚合: Aggregate; 只选一条: picks one; 运行时拆分: split at run time; 合格: pass; 不合格，附反馈: fail, with feedback; 不通过，退出: fail: exit; 人: Human; 环境: Environment; 行动 / 反馈: action / feedback; 完成: done; 结束: End.
+- Terms of *How we built our multi-agent research system*: 编排者-工作者: orchestrator-worker; 编排者: orchestrator; 主导研究智能体 / LeadResearcher: the lead research agent (LeadResearcher); 主智能体: the lead agent; 主协调者: the main coordinator; 协调者瓶颈: coordinator bottleneck; 引用智能体 / CitationAgent: the citation agent (CitationAgent); 引用归属: citation attribution; 智能过滤器: intelligent filters; 扩展思考 / 交错思考: extended thinking / interleaved thinking; 缩放规则: scaling rules; 先宽后窄: start wide, then narrow down; 工具测试智能体: tool-testing agent; 工具人体工学: tool ergonomics; 并行工具调用: parallel tool calling; LLM 裁判: LLM judge; 评分标准: rubric; 事实准确性 / 引用准确性 / 完整性 / 信源质量 / 工具效率: factual accuracy / citation accuracy / completeness / source quality / tool efficiency; 彩虹部署: rainbow deployments; 同步阻塞 / 同步执行: synchronous execution; 拖尾智能体: straggler; 制品: artifact; 终态评估: end-state evaluation; 长程对话管理: long-horizon conversation management.
+- Terms of the sources that post compares: 只读子智能体: read-only subagents; Cognition's own words stay as they are (writes stay single-threaded; contribute intelligence rather than actions); MAST's names: 系统设计与规范缺陷: specification and system design issues, 智能体间对齐失败: inter-agent misalignment, 验证机制缺失或肤浅: task verification failures, 步骤死循环重复: step repetition, 不知道何时终止任务: unaware of termination conditions, 违背任务约束: disobey task specification, 推理与行动不匹配: reasoning-action mismatch, 任务脱轨: task derailment, 遇到歧义不主动向协调者提问: fail to ask for clarification; 心智理论: theory of mind; 独立式 / 集中式 (architectures in *Towards a Science of Scaling Agent Systems*): independent / centralized; 地盘战: turf war; 自我偏好偏差: self-preference bias; 竞态条件: race condition; 幻读: phantom read.
 
-Rules for the building-effective-agents posts:
+Rules for the building-effective-agents posts and the multi-agent-research-system post:
 
 - Keep every number, percentage, date, model name (Claude Opus 4, Claude Sonnet 4.5 and so on) and article title exactly as written; article titles stay in italics as given.
 - Keep the author's hedges and the line between what an article says (原文说, 文中说) and what the author thinks (我的看法, 我的理解, 我的判断, 我的补充). Never make a claim stronger than the Chinese.
 - English phrases the posts quote from the articles, such as "we delegate goals, not tasks", stay exactly as they are.
 - Post 1's DFilterForge section uses the DFilterForge terms above.
+- 设想 / 假设 / 设想一个……: a hypothetical ("Imagine ...", "A hypothetical ..."). Keep it hypothetical: never turn an imagined case into a real one, and add no numbers to it.
 
 ## Other
 
