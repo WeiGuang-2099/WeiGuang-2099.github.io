@@ -1,7 +1,7 @@
 ---
 title: "APOSD Reading Notes 01: It's All About Complexity"
 description: "Notes on Chapter 1 of the second edition of A Philosophy of Software Design: why the greatest limit on writing software is our ability to understand it, the two ways to fight complexity, why design is never done, and how the author suggests reading the book."
-sourceHash: "252504d0d1a81cf6"
+sourceHash: "2590c1587aae9a79"
 ---
 
 *A Philosophy of Software Design* (APOSD for short) is a book on software design by John Ousterhout, based on his Stanford software design course CS 190. Ousterhout is a professor of computer science at Stanford, the creator of the Tcl language, one of the authors of the Raft consensus algorithm paper (with Diego Ongaro), and a member of the National Academy of Engineering. This series is my notes from reading the book chapter by chapter, based on the 2021 second edition[^edition].
@@ -262,6 +262,8 @@ Short as it is, this section is the most "actionable" part of the book, and can 
 
 **My reading**: code review is the book's "practice ground," and it has a psychological advantage: **people have an "author's bias" toward their own code**—you know why it was written that way, so it seems obvious to you; when reading someone else's code, you lack that background and can more accurately sense "how long a newcomer would be stuck here."
 
+This is also how the author teaches. The preface says CS 190 is taught like a traditional English writing class: students build a substantial piece of software from scratch, go through extensive code reviews to identify design problems, and then revise their projects. The side being reviewed has a rule to keep as well; section 13.8 of the book says that when a reviewer tells you something is not obvious, don't argue with them: "if a reader thinks it's not obvious, then it's not obvious." Instead, try to understand what they found confusing, and see whether better comments or better code can clarify it.
+
 #### Advice b: Learn to recognize red flags
 
 **From the book**: of all the ways to get better at design, one of the best is learning to recognize red flags; a red flag is a signal that a piece of code may well be more complex than necessary. Whenever the book discusses a major design problem, it points out the red flag that goes with it, and the most important of these are gathered at the end of the book. When a red flag turns up while you are writing code, stop and try to find an alternative design that makes it disappear.
@@ -280,7 +282,7 @@ Short as it is, this section is the most "actionable" part of the book, and can 
 
 > Every rule has its exceptions, and every principle has its limits.
 
-Any design idea pushed to the extreme probably leads somewhere bad; beautiful design is a balance among competing ideas and approaches. Several chapters of the book have *Taking it too far* sections on how to recognize when a good thing has been overdone.
+Any design idea pushed to the extreme probably leads somewhere bad; beautiful design is a balance among competing ideas and approaches. Several chapters of the book have *Taking it too far* sections (sections 5.9, 8.3, 10.9 and 17.3) on how to recognize when a good thing has been overdone.
 
 **My reading**: principles are not always consistent with one another; good design balances them rather than pushing any one to the extreme. The book itself gives examples: information hiding is one of the book's most central techniques, but section 5.9 reminds us that information genuinely needed outside a module must not be hidden—for example, configuration parameters that different callers need with different values. Good design finds the balance point **in the current situation**.
 
@@ -322,11 +324,15 @@ Every concept introduced in Chapter 1 is developed in a later chapter:
 | Design as continuous investment | Chapter 3 | Tactical vs. strategic programming, 10–20% investment, startups, technical debt |
 | Encapsulating complexity → modular design | Chapter 4 | Deep modules, shallow modules, abstraction, Classitis |
 | Modules "relatively independent" → information hiding | Chapter 5 | Information leakage, temporal decomposition, HTTP server example |
+| Encapsulating complexity: who bears the complexity | Chapter 8 | Pull complexity downwards: most modules have more users than developers, so a simple interface matters more than a simple implementation |
 | Eliminating complexity (special cases, consistency) | Chapters 6, 10, 17 | Generalization, define errors out of existence, consistency |
+| Eliminating complexity: making code more obvious | Chapters 14, 18 | Names should be precise and consistent; obvious code lets readers guess right the first time |
 | Incremental development, continuous redesign | Chapter 16, section 19.2 of the book | Staying strategic when modifying existing code; the unit of increment should be abstractions, not features |
+| Developers should always be thinking about design | Chapter 15 | Write the comments first and use them as a design tool; finding it hard to write a comment that is both simple and complete is a red flag (Hard to Describe) |
 | Trying multiple approaches (section 1.1) | Chapter 11 | Design it twice |
 | Recognizing red flags | Each chapter + the summary table at the end of the book | Shallow Module, Information Leakage, Temporal Decomposition, Overexposure, Pass-Through Method... |
 | Moderation and balance | The *Taking it too far* sections in various chapters | Overuse of any principle |
+| No simple recipe, only higher-level concepts that border on the philosophical | Chapter 21 | Decide What Matters: separate what matters from what doesn't, and structure the system around the things that matter; section 21.5 calls the ability to tell them apart "good taste" |
 
 ## Extensions and additional examples
 
@@ -480,6 +486,7 @@ This chapter repeatedly stresses not going to extremes. Here are two concrete ex
 The chapter's argument has become even more worth attending to after the spread of AI code assistants (the following is my own extension, not the book's content):
 
 - Ousterhout's core judgment is that **the bottleneck is "understanding," not "writing."** AI assistants mainly lower the cost of **writing** and hardly lower the cost of **understanding**—the more code generated, and the faster, the more code there is that needs to be understood by people, so the cognitive bottleneck arrives even sooner.
+- AI assistants have a similar limit: their "working memory" is the context window, and they don't know about code they haven't read. The unknown unknowns in the [Chapter 2 notes](/en/posts/aposd-02/) apply to them just the same: a dependency that isn't written into names and types and can't be found by searching is as invisible to an assistant as it is to a new colleague. So making dependencies obvious doesn't only save people effort; it also helps assistants make fewer mistakes when they change code.
 - Section 1.1 of the book says "it is easier to see design problems in other people's code," and AI-generated code is, to the developer, **exactly "other people's code"**—free of author's bias, and perfectly suited to review with the book's red flag checklist.
 - "Design it twice" (Chapter 11) becomes cheaper in the AI age: have the assistant produce two or three design alternatives at once, then compare them using the book's principles (which has the smaller interface, which leaks less, which is more consistent)—exactly the role the author assigns to these principles: they may not directly point to the best design, but they can be used to compare alternatives.
 - Conversely, AI can also amplify the "explosion of complexity": if a team uses AI to produce code at tactical-programming speed without investing in design, the "technical debt" of Chapter 3 accumulates even faster.
@@ -543,6 +550,7 @@ Ousterhout himself calls the book an opinion piece, and the second edition adds 
 - [ ] Go through the red flag list at the end of the book one by one (Shallow Module, Information Leakage, Temporal Decomposition, Overexposure, Pass-Through Method, duplication, Vague Name, Hard to Name, Hard to Describe, Nonobvious Code...).
 - [ ] When you see a red flag, don't stop at "pointing out the problem"—**propose an alternative design that eliminates it**, and try to propose several.
 - [ ] Distinguish "I don't like this style" from "this increases complexity"—insist only on the latter.
+- [ ] When your own code is reviewed and the reviewer says "this isn't obvious," take it that it really isn't: don't argue; first find out where they got stuck, then see whether comments or code can make it clear (section 13.8 of the book).
 
 **On project rhythm**
 
