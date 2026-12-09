@@ -136,7 +136,7 @@ tags: ["aposd", "software-design", "reading-notes"]
 
 **批判性辨析：重复不一定是坏事**
 
-有些“重复”是**有意为之**的，目的是换取明显性。Go 语言要求每层都显式写 `if err != nil { return err }`，这是冗余，但它让控制流一目了然。Go 官方 FAQ 的解释是：“We believe that coupling exceptions to a control structure, as in the try-catch-finally idiom, results in convoluted code.” 另一个经典的反例是“为了消除重复而做的过早抽象”：两个碰巧相似、实则会朝不同方向演化的代码被强行合并成一个带五个布尔参数的函数——重复消失了，但变更放大和认知负荷反而更严重。Sandi Metz 对此的总结是 “duplication is far cheaper than the wrong abstraction”。所以更准确的原则是：**减少由“同一设计决策”引起的变更放大，而不是消灭一切重复**。
+有些“重复”是**有意为之**的，目的是换取明显性。Go 语言要求每层都显式写 `if err != nil { return err }`，这是冗余，但它让控制流一目了然。Go 官方 FAQ 的解释是：“We believe that coupling exceptions to a control structure, as in the try-catch-finally idiom, results in convoluted code.” 另一个经典的反例是“为了消除重复而做的过早抽象”：两个碰巧相似、实则会朝不同方向演化的代码被强行合并成一个带五个布尔参数的函数——重复消失了，但变更放大和认知负荷反而更严重。Sandi Metz 对此的总结是 “duplication is far cheaper than the wrong abstraction”。所以更准确的原则是：**减少由“同一设计决策”引起的变更放大，而不是消灭一切重复**。常被拿来给“见到重复就抽”撑腰的 DRY 原则，本意其实也是这个：《The Pragmatic Programmer》给它的定义是 “Every piece of knowledge must have a single, unambiguous, authoritative representation within a system”，要求只表达一次的是**知识**，不是长得像的代码。
 
 #### 症状二：认知负荷（Cognitive load）
 
@@ -160,6 +160,10 @@ tags: ["aposd", "software-design", "reading-notes"]
 
 这张表给出一个重要推论：**软件设计主要是在和“外在负荷”作斗争**——它几乎全是偶然复杂性（Brooks 意义上的 accidental complexity），是“呈现方式”造成的，因此是可以被设计消除的。
 
+这套理论的出发点是工作记忆很小：Miller（1956）估计人一次能抓住的“组块”在七个上下，Cowan（2001）重新梳理证据后认为更接近四个。第 1 章说程序员越来越难把所有相关因素都装在脑子里，这两个数字说明，能同时装进去的东西本来就很少。
+
+《Team Topologies》（Skelton & Pais，2019）把同一套三分法用到了团队上。两位作者举的例子里，内在负荷是“Java 类是什么结构”这类问题，外在负荷是“这个组件又该怎么部署”，关联负荷是“这个服务该怎么和 ABC 服务交互”；他们建议靠培训、选技术、招人、结对编程等办法压低内在负荷，彻底消除外在负荷，把更多脑力留给关联负荷；还主张限制团队的认知负荷（“restricting their cognitive loads”），把它当作定团队大小、职责和边界的一个依据。有三点值得注意：他们把外在负荷定义为完成任务所处的环境带来的负荷（部署、配置），比上表的“呈现方式”更宽；从例子和办法看，他们说的内在负荷偏向团队对语言和工具的掌握，所以能靠培训和招人压低，上表说的则是任务本身的难度，几乎压不下去；本章算的是一个开发者完成一项任务要知道多少，他们算的是一个团队负责的整片系统要知道多少。我的理解是，模块边界划得好，团队的负荷才压得下来。
+
 **“代码行数”谬误的三种形态**（代码见下文“认知负荷：三种短但重的代码”）
 
 1. **一行流式表达式 / 正则**：一行解决，但读者要用几分钟在脑子里展开。
@@ -172,7 +176,7 @@ tags: ["aposd", "software-design", "reading-notes"]
 
 第三种症状是：不清楚完成任务要改哪些代码，也不清楚开发者需要掌握哪些信息才能正确完成。图 2.1(c) 是例子：横幅背景色已经集中定义了，可有些页面还用了一种更深的颜色做强调，这个深色是在各个页面里分别写死的。背景色一改，强调色也必须跟着改，但开发者多半意识不到；就算意识到了，也不知道哪些页面用了强调色，只能把整个网站搜一遍。
 
-作者认为三种症状里未知的未知最糟：有些事你必须知道，却没有办法发现它是什么，甚至不知道有没有问题，往往要等改完出了 bug 才发现。变更放大虽然烦人，只要清楚要改哪些代码，改完系统就能工作；认知负荷高会增加改动的成本，但只要清楚要读哪些信息，改动多半仍然是对的。有了未知的未知，你不清楚该做什么，也不知道方案行不行；唯一能确定的办法是读遍系统里的每一行代码，这对稍大一点的系统都不可能，何况改动还可能依赖某个从未写下来的微妙设计决策。
+作者认为三种症状里未知的未知最糟：有些事你必须知道，却没有办法发现它是什么，甚至不知道有没有问题，要等改完出了 bug 才会发现。变更放大虽然烦人，只要清楚要改哪些代码，改完系统就能工作；认知负荷高会增加改动的成本，但只要清楚要读哪些信息，改动多半仍然是对的。有了未知的未知，你不清楚该做什么，也不知道方案行不行；唯一能确定的办法是读遍系统里的每一行代码，这对稍大一点的系统都不可能，何况改动还可能依赖某个从未写下来的微妙设计决策。
 
 所以好设计最重要的目标之一，是让系统**明显**（obvious）：开发者能很快看懂现有代码怎么工作、改动需要做什么；不用费力思考就能猜出该怎么做，而且对猜测的正确性有信心。
 
@@ -243,6 +247,8 @@ tags: ["aposd", "software-design", "reading-notes"]
 
 Meilir Page-Jones 在 1990 年代提出过一个更细的概念：connascence（同生性）。大意是：两个组件，如果改了一个、另一个也必须跟着改才能保持整个系统正确，它们就是 connascent 的。按 [connascence.io](https://connascence.io/) 的整理，静态的有因为**名字**耦合（必须用同一个名字）、**类型**、**含义**（如魔法数必须一致，用命名常量可降为名字耦合）、**位置**（参数顺序）、**算法**（双方各自实现同一个算法，如校验和）；动态的有**执行**（必须按顺序调用）、**时序**（必须在一定时间内）、**取值**（运行时取值必须一致）、**身份**（必须共享同一个实例）。那里的说法是：“Stronger connascences are harder to discover, or harder to refactor.” 这个分类有个很有用的性质：**排在前面的依赖弱、明显、容易被工具检查；排在后面的依赖强、晦涩、不可见**。好的设计应当尽量把强的依赖转化为弱的依赖。这与 Ousterhout “让剩余依赖尽量简单而明显”完全一致，并且给出了“简单/明显”的具体刻度。
 
+拿图 2.1 对照一下：(a) 每个页面各自写死 `"red"`，各页的值必须保持一致，就像上面说的“魔法数必须一致”；(b) 换成共享变量 `bannerBg`，相当于换成命名常量，降成了名字耦合，所以按名字能搜到、改了名编译器会报错；(c) 的强调色 `"darkred"` 必须是 `bannerBg` 的深色、随它一起变，这条关系不在任何名字里，只在人脑子里，工具查不到，于是成了未知的未知。上文的修复 `darken(bannerBg)` 把它写进代码，依赖才又回到名字上。
+
 #### 成因二：晦涩（Obscurity）
 
 **原书要点**
@@ -295,6 +301,8 @@ Meilir Page-Jones 在 1990 年代提出过一个更细的概念：connascence（
 - **消除时：每次收效也很小、很难有动力。** 修掉一个依赖，系统并没有明显变好。
 
 我觉得这很像一个**公地悲剧**（tragedy of the commons，Hardin 1968）：“Ruin is the destination toward which all men rush, each pursuing his own best interest in a society that believes in the freedom of the commons.” 每个开发者为了自己的当前任务走捷径，成本由所有人共同承担；而清理的成本由清理者独自承担，收益却由所有人分享。结果就是没人清理。作者在第 3 章给出的答案是“零容忍”——**不接受“为了赶进度而引入的无谓复杂性”**，即使是很小的。
+
+Lehman 的软件演化定律说的是同一件事，只是来路不同。Lehman 从 1974 年起和 Belady 一起，根据大型系统一版版的演化数据总结出几条定律，第二条叫“复杂性递增”（Increasing Complexity）：要随真实世界不断调整的系统（他称为 E 型系统）在演化中复杂性会增加，除非专门花功夫去维持或降低它。Lehman 是从版本数据里看出这条规律，Ousterhout 讲的是它怎么发生：每一次“就这一点”的小让步。“除非专门花功夫”也正好接上第 3 章，那份功夫可以看作作者建议的 10–20% 的投资（见[第 3 章笔记](/posts/aposd-03/)）。
 
 **三组互补的隐喻**
 
@@ -359,6 +367,15 @@ C = Σ c_p × t_p 支持把复杂性隔离到少有人碰的地方。但要注�
 1. **t_p 不是常数**。需求变化会让冷模块变热。
 2. **隔离要有接口和测试作为前提**，否则复杂性只是被“挪到了看不见的地方”，一旦出问题（例如凌晨的线上事故），它就变成最热的代码，而且是最晦涩的代码。
 3. **隔离不等于掩盖**。把晦涩的依赖藏进一个没人懂的模块，并没有降低未知的未知，只是把它推迟了。
+
+反过来，这个公式也能用来排治理的先后。t_p 不必全靠猜：版本库里每个文件改了多少次，就是一个现成的近似（它只数改、不数读，常被读却很少被改的代码会被低估）。有些代码分析工具的“热点分析”就是这么做的，比如 CodeScene 先找出改动频繁、代码健康度又低的文件。按 c_p 和 t_p 的高低可以分成四格：
+
+|  | t_p 高（常改） | t_p 低（少碰） |
+|---|---|---|
+| **c_p 高** | 最先治理：重构、补测试、理清边界 | 包好接口、补上测试，先别动；大改它花得多、收益小，还可能引入新 bug |
+| **c_p 低** | 守住，别让它在频繁的改动里变复杂 | 不用管 |
+
+右上那一格（复杂但少碰）要盯着上面第 1 条：它一旦变热，就该挪到左上那一格。
 
 ## 扩展与补充例子
 
@@ -444,6 +461,10 @@ try (InputStream in = Files.newInputStream(path)) { ... }   // Java：释放写�
 | 缓存失效 | 不知道谁改了底层数据 | 写路径统一经过一个模块 |
 | 全局开关 | 不知道哪些行为受影响 | 把开关注入为显式参数 / 配置对象 |
 | 时区 | “时间”到底是本地还是 UTC | 类型区分 `LocalDateTime` / `Instant` |
+| 消息队列里的事件 | 生产者不知道谁在消费、依赖哪个字段 | 给消息定 schema 并做兼容性检查；消费方写契约测试 |
+| 写进配置表、YAML 或规则脚本里的业务逻辑 | IDE 的“查找引用”看不到它，改代码的人不知道还有一部分逻辑在配置里 | 配置也要有 schema 和校验，规则要有测试、能按名字搜到 |
+
+事件这一行值得多说一句。生产者改了某个字段的含义，自己这边编译通过、测试全绿，出错的是别的团队的消费者，而且常常要到线上才发现，正是作者说的“改完出了 bug 才发现”。schema 兼容性检查只看结构，字段名和类型都没变、只是含义变了，它拦不住；契约测试也只能拦住消费方写了断言的那部分。比较稳妥的做法是：含义变了就换一个新字段来承载，旧字段按约定废弃，让这个变化在结构上显出来，兼容性检查和消费方都看得见。这和把 `"darkred"` 改成 `darken(bannerBg)` 是同一个思路：把只存在于人脑子里的关系，变成工具看得见的东西。
 
 ### 依赖：把强依赖转化为弱依赖
 
@@ -500,11 +521,13 @@ int duration;       // 在 A 类里是秒，在 B 类里是毫秒
 | **Brooks：本质 vs. 偶然复杂性** | 本质复杂性不可消除，偶然复杂性可以 | 本章的“依赖”有相当部分是本质的（协议两端、方法签名）；“晦涩”几乎全是偶然的——因此治理晦涩是性价比最高的投资 |
 | **Parnas：信息隐藏** | 模块应围绕“可能变化的设计决策”来划分 | 本章“减少每个设计决策所影响的代码量”就是信息隐藏的直接表述；第 5 章展开 |
 | **认知负荷理论（Sweller）** | 内在 / 外在 / 关联负荷 | 本章的认知负荷主要是“外在负荷”，正是设计可以消除的部分 |
+| **《Team Topologies》（Skelton & Pais）** | 借用 Sweller 的三分法，主张限制团队的认知负荷，并把它当作定团队大小、职责和边界的一个依据 | 把本章对单个开发者的认知负荷放大到团队尺度 |
 | **Connascence（Page-Jones）** | 依赖按强度分级，弱依赖优于强依赖 | 为“让依赖简单而明显”提供了具体刻度 |
 | **耦合 / 内聚（Yourdon & Constantine）** | 耦合越松、内聚越强越好 | 与“依赖”概念同源；Ousterhout 的贡献是强调**明显性**而不只是数量 |
 | **Fowler：代码坏味道** | “Shotgun surgery”（霰弹式修改）= 一个改动要改多处 | 就是本章的“变更放大” |
 | **Metz：错误的抽象** | “duplication is far cheaper than the wrong abstraction” | 为“减少变更放大”划定边界：别为消灭重复而做出错误抽象 |
 | **技术债（Cunningham）** | 走捷径 = 借债，要付利息 | 解释了“复杂性是增量式的”一节里“为什么以后更难消除”；第 3 章会正面讨论 |
+| **Lehman 软件演化定律** | 第二条“复杂性递增”：E 型系统演化时复杂性会增加，除非专门花功夫去维持或降低它 | 本章“复杂性是增量式的”在版本数据上的对应；“专门花功夫”可以看作第 3 章说的投资 |
 | **破窗理论（Wilson & Kelling）/ 《The Pragmatic Programmer》** | 小的失序会传染 | 解释了“为什么每个小让步都不算无辜” |
 | **McCabe 圈复杂度 / 各类复杂度指标** | 用控制流分支数度量；McCabe 原文也说 “complexity is independent of physical size ... depends only on the decision structure of a program” | 刻画的是“局部结构性”，无法刻画认知负荷与未知的未知——本章定义解释了为什么这些指标不够 |
 | **公地悲剧（Hardin）** | 个体理性导致集体非理性 | 解释了为什么“零容忍”需要成为**团队制度**，而不仅是个人修养 |
@@ -604,6 +627,14 @@ int duration;       // 在 A 类里是秒，在 B 类里是毫秒
 - Sweller, J. (1988). *Cognitive load during problem solving: Effects on learning*. Cognitive Science, 12(2), 257–285. https://www.sciencedirect.com/science/article/pii/0364021388900237
 - Sweller, van Merriënboer & Paas (1998). *Cognitive architecture and instructional design*. Educational Psychology Review, 10(3), 251–296.（内在 / 外在 / 关联三分类的出处）
 - McCabe, T. J. (1976). *A Complexity Measure*. IEEE Transactions on Software Engineering, SE-2(4), 308–320. DOI 10.1109/TSE.1976.233837
+- Miller, G. A. (1956). *The magical number seven, plus or minus two: Some limits on our capacity for processing information*. Psychological Review, 63(2), 81–97.
+- Cowan, N. (2001). *The magical number 4 in short-term memory: A reconsideration of mental storage capacity*. Behavioral and Brain Sciences, 24(1), 87–114.
+- Skelton, M. & Pais, M. (2019). *Team Topologies: Organizing Business and Technology Teams for Fast Flow*. IT Revolution。文中引用的说法见两位作者改编自该书的文章 *Team Cognitive Load*（2021）：https://itrevolution.com/articles/cognitive-load/
+- CodeScene 文档 *Technical Debt* 一页里的热点分析（What is a Hotspot?）：https://codescene.io/docs/guides/technical/hotspots.html
+
+**软件演化**
+
+- Lehman, M. M. (1980). *Programs, Life Cycles, and Laws of Software Evolution*. Proceedings of the IEEE, 68(9), 1060–1076. DOI 10.1109/PROC.1980.11805；各条定律的整理见 https://en.wikipedia.org/wiki/Lehman%27s_laws_of_software_evolution
 
 **依赖的分类**
 
@@ -616,7 +647,7 @@ int duration;       // 在 A 类里是秒，在 B 类里是毫秒
 - NASA, *Mars Climate Orbiter Mishap Investigation Board Phase I Report* (1999). https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
 - Cunningham, W. (1992). *The WyCash Portfolio Management System*. OOPSLA '92 Experience Report. http://c2.com/doc/oopsla92.html
 - Wilson, J. Q. & Kelling, G. L. (1982). *Broken Windows*. The Atlantic. https://www.theatlantic.com/magazine/archive/1982/03/broken-windows/304465/
-- Hunt, A. & Thomas, D. *The Pragmatic Programmer*. Tip 4 “Don't Live with Broken Windows”. https://www.pragprog.com/tips
+- Hunt, A. & Thomas, D. *The Pragmatic Programmer*. Tip 5 “Don't Live with Broken Windows”，Tip 15 “DRY—Don't Repeat Yourself”（第 20 周年版的编号）. https://www.pragprog.com/tips
 - Fowler, M. (1999). *Refactoring: Improving the Design of Existing Code*. Addison-Wesley, Ch.3 “Code Smells”（Shotgun Surgery）
 - Hardin, G. (1968). *The Tragedy of the Commons*. Science, 162(3859), 1243–1248. DOI 10.1126/science.162.3859.1243
 - Metz, S. *The Wrong Abstraction* (2016). https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction

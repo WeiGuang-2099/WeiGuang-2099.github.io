@@ -1,7 +1,7 @@
 ---
 title: "APOSD Reading Notes 02: The Nature of Complexity"
 description: "Notes on Chapter 2 of the second edition of A Philosophy of Software Design: a practical definition of complexity, its three symptoms—change amplification, cognitive load, and unknown unknowns—its two causes, dependency and obscurity, and why complexity accumulates in small increments."
-sourceHash: "dddc60d7c16d5c5c"
+sourceHash: "41a9b851df65a28f"
 ---
 
 This is the second post in my APOSD reading notes. [The first one](/en/posts/aposd-01/) covered Chapter 1: the biggest limit on writing software is understanding, and there are two ways to deal with complexity—eliminating it and encapsulating it. Chapter 2 paints a portrait of this enemy: what it is, what it looks like, and where it comes from. The author says at the start of the chapter that it lays down some basic assumptions for the whole book; later chapters all take this chapter's content as a premise and build refinements and inferences on top of it.
@@ -134,7 +134,7 @@ Change amplification is the **most visible** symptom, because it shows up direct
 
 **Critical note: duplication is not always bad**
 
-Some "duplication" is **deliberate**, traded for obviousness. Go requires every layer to explicitly write `if err != nil { return err }`; this is redundant, but it makes control flow obvious at a glance. The Go FAQ explains: "We believe that coupling exceptions to a control structure, as in the try-catch-finally idiom, results in convoluted code." Another classic counterexample is "premature abstraction to eliminate duplication": two pieces of code that happen to look similar but will actually evolve in different directions get forcibly merged into one function with five boolean parameters—the duplication is gone, but change amplification and cognitive load get worse. Sandi Metz sums this up as "duplication is far cheaper than the wrong abstraction." So the more precise principle is: **reduce change amplification caused by "the same design decision," not eliminate all duplication**.
+Some "duplication" is **deliberate**, traded for obviousness. Go requires every layer to explicitly write `if err != nil { return err }`; this is redundant, but it makes control flow obvious at a glance. The Go FAQ explains: "We believe that coupling exceptions to a control structure, as in the try-catch-finally idiom, results in convoluted code." Another classic counterexample is "premature abstraction to eliminate duplication": two pieces of code that happen to look similar but will actually evolve in different directions get forcibly merged into one function with five boolean parameters—the duplication is gone, but change amplification and cognitive load get worse. Sandi Metz sums this up as "duplication is far cheaper than the wrong abstraction." So the more precise principle is: **reduce change amplification caused by "the same design decision," not eliminate all duplication**. The DRY principle, often cited to justify "extract it as soon as you see duplication," actually means the same thing: *The Pragmatic Programmer* defines it as "Every piece of knowledge must have a single, unambiguous, authoritative representation within a system"—what must be expressed only once is **knowledge**, not code that happens to look alike.
 
 #### Symptom two: cognitive load
 
@@ -158,6 +158,10 @@ Cognitive load is the symptom **closest to "the human brain"**, directly echoing
 
 This table yields an important corollary: **software design is mainly a fight against "extraneous load"**—it is almost entirely accidental complexity (in Brooks's sense), caused by the "presentation," and therefore removable by design.
 
+The theory starts from how small working memory is: Miller (1956) estimated that people can hold about seven "chunks" at once, and Cowan (2001), reviewing the evidence again, put it closer to four. Chapter 1 says it becomes harder and harder for programmers to keep all of the relevant factors in their minds; these two numbers show how little fits in there at once to begin with.
+
+*Team Topologies* (Skelton & Pais, 2019) applies the same three-way classification to teams. In the authors' examples, intrinsic load is a question like "What is the structure of a Java class?", extraneous load is "How do I deploy this component again?", and germane load is "How should this service interact with the ABC service?"; they recommend minimizing intrinsic load through training, choice of technologies, hiring, pair programming and the like, eliminating extraneous load altogether, and leaving more room for germane load; they also advocate restricting a team's cognitive load ("restricting their cognitive loads") and treat it as one basis for deciding a team's size, responsibilities and boundaries. Three things are worth noting: they define extraneous load as the load that comes from the environment the task is done in (deploying, configuring), which is broader than the "presentation" in the table above; judging by their examples and remedies, their intrinsic load leans toward a team's command of languages and tools, which is why training and hiring can bring it down, whereas the table above means the difficulty of the task itself, which can hardly be reduced; and this chapter counts how much one developer needs to know to finish one task, while they count how much a team needs to know about the whole system it owns. My reading is that a team's load can only be kept down when the module boundaries are drawn well.
+
 **Three forms of the "lines of code" fallacy** (code below under "Cognitive load: three kinds of short but heavy code")
 
 1. **One-line fluent expressions / regexes**: solved in one line, but the reader spends minutes expanding it in their head.
@@ -170,7 +174,7 @@ This table yields an important corollary: **software design is mainly a fight ag
 
 The third symptom: it is unclear which code you need to change to get a task done, or what information you need to get it right. Figure 2.1(c) is the example: the banner's background color is already defined centrally, but some pages also emphasize things with a darker color, which each of those pages hard-codes on its own. Any change to the background color calls for a matching change to the emphasis color, but the developer will most likely not realize this; and even if they do, they won't know where the emphasis color is used, so their only option is to search the entire site.
 
-The author considers unknown unknowns the worst of the three symptoms: you need some piece of knowledge, but have no means of learning what it is, or even of telling whether a problem exists; often you only discover it when a bug shows up after the change. Change amplification is irritating, but if you know which code to change, the system will work once you've made the changes. High cognitive load makes a change more expensive, but if you know which information you need to read, the change will most likely still be correct. With unknown unknowns, you don't know what you should do, nor whether your solution will work; the only way to be sure would be to read all of the system's code, line by line, which no one can do for a system of even modest size. On top of that, the change may hinge on some subtle design decision that nobody ever wrote down.
+The author considers unknown unknowns the worst of the three symptoms: you need some piece of knowledge, but have no means of learning what it is, or even of telling whether a problem exists; you only discover it when a bug shows up after the change. Change amplification is irritating, but if you know which code to change, the system will work once you've made the changes. High cognitive load makes a change more expensive, but if you know which information you need to read, the change will most likely still be correct. With unknown unknowns, you don't know what you should do, nor whether your solution will work; the only way to be sure would be to read all of the system's code, line by line, which no one can do for a system of even modest size. On top of that, the change may hinge on some subtle design decision that nobody ever wrote down.
 
 That is why making a system **obvious** is one of the top goals of good design: a developer can quickly see how the current code works and what a change would involve, can guess what to do without thinking hard about it, and can trust that the guess is right.
 
@@ -241,6 +245,8 @@ Dependencies can be arranged on a spectrum by "degree of visibility":
 
 Meilir Page-Jones proposed a finer-grained concept in the 1990s: connascence. The idea: two components are connascent if changing one requires changing the other to keep the whole system correct. As organized by [connascence.io](https://connascence.io/), the static forms include coupling by **name** (must use the same name), **type**, **meaning** (e.g. magic numbers must agree; using a named constant reduces this to name coupling), **position** (parameter order), and **algorithm** (each side implements the same algorithm, e.g. a checksum); the dynamic forms include **execution** (must be called in order), **timing** (must happen within a certain time), **value** (runtime values must agree), and **identity** (must share the same instance). The claim there is: "Stronger connascences are harder to discover, or harder to refactor." This classification has a very useful property: **the earlier forms are weak, obvious, and easily checked by tools; the later forms are strong, obscure, and invisible**. Good design should convert strong dependencies into weak ones as much as possible. This is fully consistent with Ousterhout's goal of keeping the remaining dependencies as simple and obvious as they can be, and it provides a concrete scale for "simple/obvious."
 
+Compare this with Figure 2.1: (a) every page hard-codes `"red"` on its own, and the values on all the pages must stay the same, just like the "magic numbers must agree" above; (b) switching to the shared variable `bannerBg` is like switching to a named constant, which brings it down to name coupling, which is why a search for the name finds every use and the compiler complains if the name changes; (c) the emphasis color `"darkred"` must be a darker shade of `bannerBg` and change whenever it does, and that relationship lives in no name, only in people's heads, where no tool can find it—so it becomes an unknown unknown. The fix above, `darken(bannerBg)`, writes it into the code, and the dependency is back on a name.
+
 #### Cause two: obscurity
 
 **From the book**
@@ -293,6 +299,8 @@ This section takes Chapter 1's "complexity is inevitable" a step further and rev
 - **When removing it: each step yields little and is hard to motivate.** Fix one dependency, and the system doesn't get noticeably better.
 
 I think this resembles a **tragedy of the commons** (Hardin 1968): "Ruin is the destination toward which all men rush, each pursuing his own best interest in a society that believes in the freedom of the commons." Each developer takes a shortcut for their current task, and the cost is borne by everyone; the cost of cleanup is borne by the cleaner alone, while the benefit is shared by all. The result is that nobody cleans up. The author's answer in Chapter 3 is "zero tolerance"—**not accepting "needless complexity introduced to meet a deadline"**, even when it is small.
+
+Lehman's laws of software evolution say the same thing from a different starting point. Starting in 1974, Lehman and Belady drew up a set of laws from data on how large systems evolved release after release; the second, "Increasing Complexity," says that a system that must keep adapting to the real world (what he called an E-type system) grows more complex as it evolves unless explicit work is done to maintain or reduce its complexity. Lehman read this law off release data; Ousterhout explains how it happens: one "just this little bit" concession at a time. "Unless explicit work is done" also connects to Chapter 3: that work can be seen as the 10–20% investment the author recommends (see the [Chapter 3 notes](/en/posts/aposd-03/)).
 
 **Three complementary metaphors**
 
@@ -357,6 +365,15 @@ C = Σ c_p × t_p supports isolating complexity where few people go. But note th
 1. **t_p is not a constant.** Requirement changes can turn a cold module hot.
 2. **Isolation requires an interface and tests as prerequisites**; otherwise the complexity is just "moved somewhere out of sight," and when something goes wrong (say, a 3 a.m. production incident), it becomes the hottest code—and the most obscure.
 3. **Isolation is not concealment.** Hiding an obscure dependency inside a module nobody understands does not reduce unknown unknowns; it only postpones them.
+
+Turned around, the formula can also set the order in which to clean things up. You don't have to rely on guessing t_p: the number of times each file has changed in version control is a ready-made approximation (it counts changes, not reading, so code that is read often but rarely changed is underrated). Some code-analysis tools do exactly this in their "hotspot" analysis; CodeScene, for example, starts by finding files that change often and have low code health. Splitting by high and low c_p and t_p gives four cells:
+
+|  | High t_p (changed often) | Low t_p (rarely touched) |
+|---|---|---|
+| **High c_p** | Fix first: refactor, add tests, clarify the boundaries | Wrap it in a good interface, add tests, and leave it alone for now; a big rewrite costs a lot, pays back little, and can bring in new bugs |
+| **Low c_p** | Guard it, so frequent changes don't make it complex | Leave it alone |
+
+Keep point 1 above in mind for the top-right cell (complex but rarely touched): once it heats up, it moves to the top-left cell.
 
 ## Extensions and additional examples
 
@@ -442,6 +459,10 @@ Similar "implicit dependencies" in other domains:
 | Cache invalidation | Don't know who changed the underlying data | Route all writes through one module |
 | Global switches | Don't know which behaviors are affected | Inject the switch as an explicit parameter / config object |
 | Time zones | Whether "time" is local or UTC | Distinguish types `LocalDateTime` / `Instant` |
+| Events on a message queue | The producer doesn't know who consumes them or which fields they rely on | Give messages a schema with compatibility checks; consumers write contract tests |
+| Business logic written into config tables, YAML or rule scripts | The IDE's "find usages" can't see it, so whoever changes the code doesn't know part of the logic lives in the config | Config needs a schema and validation too; rules need tests and must be searchable by name |
+
+The event row deserves a few more words. A producer changes what a field means; on its own side everything compiles and every test is green, but another team's consumer breaks, often only in production—exactly what the author means by not finding out until bugs appear after you make a change. A schema compatibility check looks only at structure: when the field's name and type stay the same and only its meaning changes, it can't stop the change, and contract tests catch only the parts the consumer wrote assertions for. A safer approach is to carry the new meaning in a new field and retire the old one by the usual deprecation, so that the change shows up in the structure, where compatibility checks and consumers can see it. It's the same idea as changing `"darkred"` to `darken(bannerBg)`: turn a relationship that exists only in people's heads into something tools can see.
 
 ### Dependency: converting strong dependencies into weak ones
 
@@ -498,11 +519,13 @@ Each step looks like "just a small thing" on its own, but none of them is a "cat
 | **Brooks: essential vs. accidental complexity** | Essential complexity cannot be eliminated; accidental complexity can | A good part of this chapter's "dependency" is essential (protocol endpoints, method signatures); "obscurity" is almost entirely accidental—so governing obscurity is the highest-return investment |
 | **Parnas: information hiding** | Modules should be organized around "design decisions likely to change" | This chapter's "reduce how much code each design decision touches" is a direct statement of information hiding; Chapter 5 develops it |
 | **Cognitive Load Theory (Sweller)** | Intrinsic / extraneous / germane load | This chapter's cognitive load is mainly "extraneous load"—exactly the part design can remove |
+| ***Team Topologies* (Skelton & Pais)** | Borrows Sweller's three-way classification, advocates restricting a team's cognitive load, and treats it as one basis for deciding team size, responsibilities and boundaries | Scales this chapter's cognitive load of a single developer up to a team |
 | **Connascence (Page-Jones)** | Dependencies graded by strength; weak dependencies beat strong ones | Provides a concrete scale for "make dependencies simple and obvious" |
 | **Coupling / cohesion (Yourdon & Constantine)** | Looser coupling and stronger cohesion are better | Shares roots with the concept of "dependency"; Ousterhout's contribution is emphasizing **obviousness**, not just quantity |
 | **Fowler: code smells** | "Shotgun surgery" = one change touches many places | This is this chapter's "change amplification" |
 | **Metz: the wrong abstraction** | "duplication is far cheaper than the wrong abstraction" | Draws a boundary for "reducing change amplification": don't make the wrong abstraction to eliminate duplication |
 | **Technical debt (Cunningham)** | Shortcuts = debt, with interest | Explains "why it gets harder to remove later" in the "complexity is incremental" section; Chapter 3 discusses it head-on |
+| **Lehman's laws of software evolution** | The second, "Increasing Complexity": an E-type system grows more complex as it evolves unless explicit work is done to maintain or reduce it | The counterpart, in release data, of this chapter's "complexity is incremental"; that explicit work can be read as the investment Chapter 3 talks about |
 | **Broken windows (Wilson & Kelling) / *The Pragmatic Programmer*** | Small disorder is contagious | Explains "why every small concession is not innocent" |
 | **McCabe cyclomatic complexity / various complexity metrics** | Measures control-flow branches; McCabe's original paper also says "complexity is independent of physical size ... depends only on the decision structure of a program" | Captures "local structure" only; cannot capture cognitive load and unknown unknowns—this chapter's definition explains why these metrics fall short |
 | **Tragedy of the commons (Hardin)** | Individual rationality leads to collective irrationality | Explains why "zero tolerance" needs to be a **team institution**, not just personal discipline |
@@ -602,6 +625,14 @@ The entries in the book's red flag table only appear in later chapters; from thi
 - Sweller, J. (1988). *Cognitive load during problem solving: Effects on learning*. Cognitive Science, 12(2), 257–285. https://www.sciencedirect.com/science/article/pii/0364021388900237
 - Sweller, van Merriënboer & Paas (1998). *Cognitive architecture and instructional design*. Educational Psychology Review, 10(3), 251–296. (Source of the intrinsic / extraneous / germane classification)
 - McCabe, T. J. (1976). *A Complexity Measure*. IEEE Transactions on Software Engineering, SE-2(4), 308–320. DOI 10.1109/TSE.1976.233837
+- Miller, G. A. (1956). *The magical number seven, plus or minus two: Some limits on our capacity for processing information*. Psychological Review, 63(2), 81–97.
+- Cowan, N. (2001). *The magical number 4 in short-term memory: A reconsideration of mental storage capacity*. Behavioral and Brain Sciences, 24(1), 87–114.
+- Skelton, M. & Pais, M. (2019). *Team Topologies: Organizing Business and Technology Teams for Fast Flow*. IT Revolution. The points quoted here are from the authors' article adapted from the book, *Team Cognitive Load* (2021): https://itrevolution.com/articles/cognitive-load/
+- CodeScene documentation, the hotspot analysis (What is a Hotspot?) on its *Technical Debt* page: https://codescene.io/docs/guides/technical/hotspots.html
+
+**Software evolution**
+
+- Lehman, M. M. (1980). *Programs, Life Cycles, and Laws of Software Evolution*. Proceedings of the IEEE, 68(9), 1060–1076. DOI 10.1109/PROC.1980.11805; the laws are summarized at https://en.wikipedia.org/wiki/Lehman%27s_laws_of_software_evolution
 
 **Classifying dependencies**
 
@@ -614,7 +645,7 @@ The entries in the book's red flag table only appear in later chapters; from thi
 - NASA, *Mars Climate Orbiter Mishap Investigation Board Phase I Report* (1999). https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
 - Cunningham, W. (1992). *The WyCash Portfolio Management System*. OOPSLA '92 Experience Report. http://c2.com/doc/oopsla92.html
 - Wilson, J. Q. & Kelling, G. L. (1982). *Broken Windows*. The Atlantic. https://www.theatlantic.com/magazine/archive/1982/03/broken-windows/304465/
-- Hunt, A. & Thomas, D. *The Pragmatic Programmer*. Tip 4 "Don't Live with Broken Windows". https://www.pragprog.com/tips
+- Hunt, A. & Thomas, D. *The Pragmatic Programmer*. Tip 5 "Don't Live with Broken Windows", Tip 15 "DRY—Don't Repeat Yourself" (numbered as in the 20th Anniversary Edition). https://www.pragprog.com/tips
 - Fowler, M. (1999). *Refactoring: Improving the Design of Existing Code*. Addison-Wesley, Ch.3 "Code Smells" (Shotgun Surgery)
 - Hardin, G. (1968). *The Tragedy of the Commons*. Science, 162(3859), 1243–1248. DOI 10.1126/science.162.3859.1243
 - Metz, S. *The Wrong Abstraction* (2016). https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction
