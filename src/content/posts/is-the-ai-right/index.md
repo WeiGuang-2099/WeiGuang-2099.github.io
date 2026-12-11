@@ -1,7 +1,7 @@
 ---
 title: "AI 说它答对了，你怎么知道？"
 description: "问 AI 一个问题，它答得很笃定，可它真的对吗？我做过一个让 AI 写筛选条件、再由程序逐条判对错的小项目，这一篇不讲代码，只讲里面几件让我对“答对了”多留个心眼的事。"
-pubDate: 2026-12-11 20:00:00
+pubDate: 2026-12-11
 category: essays
 tags: ["plain-language", "dfilterforge", "evaluation", "llm"]
 ---

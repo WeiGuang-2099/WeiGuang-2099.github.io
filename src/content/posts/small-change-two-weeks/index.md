@@ -1,7 +1,7 @@
 ---
 title: "为什么一个小改动要两周"
 description: "一个听起来很小的改动，程序员为什么有时要估两周？这一篇用不写代码也能读懂的话，讲《A Philosophy of Software Design》的前三章：软件的复杂性是什么、怎样一点点堆起来，以及作者为什么建议大约拿出一到两成的时间改进设计。"
-pubDate: 2026-12-11 21:00:00
+pubDate: 2026-12-12
 category: essays
 tags: ["plain-language", "aposd", "software-design"]
 ---

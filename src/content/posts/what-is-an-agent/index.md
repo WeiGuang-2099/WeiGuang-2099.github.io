@@ -1,7 +1,7 @@
 ---
 title: "智能体到底是什么"
 description: "智能体和平时聊天用的 AI 差在哪，什么时候用得着，什么时候用不着。不讲代码，用几个日常的比方说清楚。"
-pubDate: 2026-12-11 22:00:00
+pubDate: 2026-12-13
 category: essays
 tags: ["plain-language", "agents", "llm-apps"]
 ---
