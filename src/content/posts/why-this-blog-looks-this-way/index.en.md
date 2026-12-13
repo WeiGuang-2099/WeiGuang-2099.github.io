@@ -1,63 +1,53 @@
 ---
 title: "Why this blog looks the way it does"
-description: "Thin lines everywhere, a different typeface for dates, reading time drawn as a line, and a red seal at the end of every post. This post is not about code but about the blog's appearance: what each detail is saying."
-sourceHash: "cb8293b445294047"
+description: "A red seal sits at the end of every post, and it is stamped only when you read down to it. Everything about this blog's appearance has a story behind it."
+sourceHash: "ce4b7afe2c111055"
 ---
 
-Open this blog and you may find it a little odd: thin lines everywhere, a different typeface for dates and reading times, and a red seal stamped at the end of every post.
+Open this blog and you may find it a little odd: thin lines run all over the page, dates and reading times are set in a different typeface, and a red seal is stamped at the end of every post.
 
-[Hello, World](/en/posts/hello-world/) told the story behind the two names, 缉熙 and Dawning; this post is about its appearance. None of these details are decoration added on a whim—each one says something specific. This very page is the example: as I mention something, I will ask you to look at it.
+[Hello, World](/en/posts/hello-world/) told the story of the two names, 缉熙 and Dawning. The appearance has a story too. This very page is an example: as I talk about each thing, I'll point you to where it is.
 
-## Typeset like a book, measured like a drawing
+## Set like a book, measured like a drawing
 
-This look has a name: 界 (jiè), ruled lines, drawn one by one. The file that governs the site's appearance opens with a one-sentence summary: a technical notebook, set like a Chinese book and measured like an engineering drawing.
+This design is called "界" (bounds): thin lines drawn everywhere. The file that controls the site's appearance opens by summing it up in one sentence: a technical notebook, set like a Chinese book, dimensioned like an engineering drawing.
 
-Like a Chinese book refers to how the text is arranged: the start of a post is centered, like a new chapter in a book; the abstract is set in kai, the brush-like regular script, like the abstract of a Chinese journal paper (the English pages, this one included, use italic instead; and kai comes from your device's own fonts, so a phone without it shows a Song face); Chinese paragraphs are justified; tables use the three-line style common in papers, built mainly from three horizontal rules.
+The book part is the way text is set. A post opens with a centered title, like a new chapter in a book; the summary and quotations are in kaiti, like the abstract of a journal paper (the kaiti is whatever your device ships with; phones without it fall back to songti); Chinese paragraphs are justified; tables are the three-line tables common in papers, built mainly from three horizontal rules. The drawing part is the way numbers are drawn: reading time is drawn as a dimension line with short vertical ticks at both ends, and the guide lines in the grid are dash-dot lines, the long-dash-and-dot lines of a drawing.
 
-Like an engineering drawing refers to how numbers are drawn: reading time is drawn as a dimension line with short vertical ticks at both ends, and the guide lines inside the grid cells are drawn as the dash-dot centre lines of an engineering drawing, long dashes alternating with dots. Let me go through them one by one.
+There are also only two "voices" of type. Things a person wrote, the titles and body text, are in serif faces, with strokes that vary in weight and end in small flourishes: songti for Chinese, Source Serif 4 for English. What the program measures while turning the posts into pages (dates, reading times, section numbers), and code too, is mostly set in IBM Plex Mono, a monospace face where every letter is the same width, like a typewriter.
 
-## Two typefaces: written by a person, measured by a program
-
-The text here has only two "voices." Things written by a person—headings and body text—use a serif face, the kind whose strokes vary in weight and end in small flourishes: a Song-style face for Chinese, Source Serif 4 for English. Things the program measures when it turns a post into a page—dates, reading times, section numbers, and also code—mostly use the monospace face IBM Plex Mono: every letter the same width, like a typewriter. Quotations and abstracts are written by a person too, and are set in kai (in italic on the English pages).
-
-This split lets you tell at a glance which words are a person speaking and which numbers a program counted. Look up at the top of this post: the title and the italic abstract were written by a person; the minute count at the right end of the line under the title, and the publication date, are measured by the program, in the monospace face. Dates on the page are always written as 2026-10-03, year, month, day, from largest to smallest.
+This split makes it obvious at a glance which words are a person's and which numbers the program counted. Look back at the top of this post: the title and summary are written by a person, while the minute count at the right end of the line under the title, and the publication date, are measured by the program. Dates are always written as 2026-10-03, year, month, day from largest to smallest.
 
 ## Reading time, drawn as a line
 
-How long a post takes to read is computed by the program from the word count when it builds the page: 350 Chinese characters per minute, 220 English words per minute, code read more slowly, and an extra 10 seconds per image.
+How long a post takes to read is computed from its word count when the program builds the pages: 350 characters per minute for Chinese, 220 words per minute for English, slower for code, plus 10 seconds for each image.
 
-The computed time is not only written as a number but also drawn as a line: a short vertical tick at each end, a horizontal line between, like the dimension line that marks a length on an engineering drawing. The longer the line, the longer the post. On the home page and the category pages, all the posts in a list share one ruler, so their lengths can be compared at a glance: a reading note of about an hour has a much longer line than a ten-minute essay.
+The computed time is not only written as a number but also drawn as the dimension line described above. On the home page and section pages, all the posts in one list share a single ruler: a reading-notes post of about an hour gets a much longer line than a ten-minute essay.
 
-This way of drawing is borrowed from a class of tools programmers use to inspect how a program runs: they draw the time each step takes as a horizontal segment, one segment after another, each offset downward, like steps, or a waterfall. Here, a whole post is one segment, and each of its sections is a smaller segment within it; the table of contents on the right on wide screens (at the top of the post on phones) is drawn this way. The blog's first look, at launch, was called Trace, and it borrowed the look of those tools.
+This way of drawing is borrowed from the tools programmers use to inspect a running program: the time each step takes is drawn as a horizontal bar, each bar offset below the previous one, like steps, or a waterfall. The first version of the blog's design, at launch, was in fact called Trace. Here, a whole post is one bar, and each section is a segment of it; the table of contents on the right on wide screens (at the top of the post on phones) is drawn this way.
+
+Open a post and the same line appears under the title, cut into segments by section, each segment as long as that section's reading time. Each section's title is centered, with its number in a square grid above it, drawn the same way as the grid around 缉熙 on the home page; below the title the line is drawn again, with only that section's segment filled in. Later sections sit further to the right, so you can see at once where in the post this section falls.
 
 ## Color is reserved for data
 
-The interface itself has only two colors: paper and ink, the ink a black with a hint of blue (the two swap in dark mode). Any colored mark represents data (the only exception is the seal, which I will come to), and says which category a post belongs to.
+The interface itself has only two colors: paper, and a black ink with a hint of blue (the two swap in dark mode). Every colored mark stands for data, saying which section a post belongs to, and the section name is always written beside it.
 
-There are six categories, and five of them are colored in traditional pigments: Projects is ochre, Reading notes is azurite, Software design is Han purple (a purple pigment made by firing in the Han dynasty), Agent engineering is orpiment (darkened a little so it reads on the paper color), Retrospectives is malachite. Essays can hold anything, so they use ink gray. This post is in Essays, so its lines are all gray.
+There are six sections, five named after traditional pigments: works are ochre, reading notes are azurite, software design is Han purple (a purple pigment fired artificially in the Han dynasty), agent engineering is orpiment (darkened a little so it stays legible on paper), retrospectives are malachite. Essays can hold anything, so they get ink gray, which is why the lines on this post are gray.
 
-In the post lists, wherever a color appears, the category name is written next to it, saying what the color means. There is one more red, cinnabar, assigned to no category, reserved for one thing alone: the seal.
-
-## A post page: like a chapter of a book
-
-Open a post, and its opening is centered, like a new chapter in a printed book: first the category name, then the title and the abstract, then a line. This line is the whole post, cut into segments by section, each segment's length being how long that section takes to read, with the section number marked on it; point at a segment and the section name appears, click it and you jump there. At the end come the date and tags.
-
-Each section's heading is also centered, with the section number written in a practice grid above the heading (a tianzige: the square divided into four that Chinese children learn to write characters in), drawn the same way as the two characters 缉熙 on the home page, and the guide lines inside it are again the dash-dot centre lines of an engineering drawing. Under each heading, the opening line is drawn once more, but with only that section's segment filled in. The later the section, the further right the filled segment, so you can see at a glance where the section sits in the whole post.
+One more color, cinnabar, is given to no section. It is reserved for the seal.
 
 ## The seal
 
-On the home page, the two characters 缉熙 are written in practice grids, and beside them, vertically, is their source: the line from the Book of Songs, 日就月将，学有缉熙于光明 ("Gain a little each day and more each month; keep learning, and it gathers into light"), read from right to left, with a red 缉熙 seal stamped at the end. Only one thing on the home page moves: once the page has loaded, the seal stamps down.
+On the home page, 缉熙 is written in a square grid, with its source written vertically beside it: 日就月将，学有缉熙于光明, from the Book of Songs, read right to left, and a red 缉熙 seal stamped at the end. This is the only thing on the home page that moves: once the page has loaded, the seal is stamped down.
 
-At the end of every post's body, there is the same seal. It is not there from the start: it stamps down when you read to that point. If your system is set to reduce motion, it simply sits there quietly.
+The same seal sits at the end of every post's body. The seal is not data; it is a signature, marking that this post is finished. It is not there from the start; it is stamped only when you read down to it. If your system is set to reduce motion, it simply sits there quietly.
 
-The seal is not data; it is a signature, saying this post is finished. For a draft not yet finished (visible only on my own computer), the seal is drawn as a dashed outline, and the reading-time line is dashed too. On this blog, a dashed line means "not done yet."
+On unfinished drafts (visible only on my own computer), the seal is drawn as a dashed outline, and the reading-time line is dashed too. On this blog, a dashed line means "not done yet."
 
 ## How it came to look this way
 
-It did not look like this from the start. At launch on October 3, it used the second of three mockups, the Trace look I mentioned. The next day it changed to 界: typeset like a Chinese book, dimensioned like an engineering drawing, with the reading-time line and the waterfall table of contents kept from before.
+At launch on October 3, the site used the second of three design drafts, the Trace described above. The next day it was replaced by 界, keeping the reading-time line and the waterfall table of contents.
 
-At the end of November, the home page listed the latest ten posts, most of them reading notes on the same book, crowding everything else out. So posts were divided into categories, each with its own page and color. On December 8, I felt that opening a post was a little flat, much plainer than the home page, so three mockups of the post page were made, and in the end two of them were combined: one that dimensioned everything, one like the opening of a book chapter. The square grid for section numbers and the seal at the end of the post were both added then.
+At the end of November, the home page listed the ten latest posts, most of them reading notes on the same book, and everything else got pushed out. So I sorted the posts into sections, each with its own page and color. On December 8, I felt that opening a post was a little plain, much plainer than the home page, so I made three more drafts for the post page and ended up with a combination of two of them: one that dimensions everything, and one that looks like the opening of a book chapter. The square grids around section numbers and the seal at the end of the post were both added then.
 
-## Closing
-
-All of this says the same thing: let the page make clear on its own which words a person wrote, which numbers were measured, how long this post is, which section it belongs to, and whether it is finished. All the code for this site is public on [GitHub](https://github.com/WeiGuang-2099/WeiGuang-2099.github.io); if you want to see how it is made, go take a look.
+All the code for this site is public on [GitHub](https://github.com/WeiGuang-2099/WeiGuang-2099.github.io). If you want to see how it is made, go and look.
