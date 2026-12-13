@@ -8,6 +8,7 @@ don't want, add a line here and translate the post again.
 
 - 缉熙: the author's Chinese name, from the Book of Songs. Keep it in Chinese characters; where a post talks about the name itself, add its pinyin once: 缉熙 (jī xī). Everywhere else the author is Dawning.
 - 读书笔记 in a title: Reading Notes. "DDIA 读书笔记 01：……" becomes "DDIA Reading Notes 01: ...".
+- 番外, the extra DDIA notes 13 to 17 that go past the book's twelve chapters: extra note. "DDIA 读书笔记 13（番外）：……" becomes "DDIA Reading Notes 13 (Extra): ...", with the part after the colon in sentence case: it is the author's own title, not a chapter title of the book. 这一篇番外: this extra note.
 - 《数据密集型应用系统设计》: *Designing Data-Intensive Applications* (DDIA), by Martin Kleppmann. 中译本: the Chinese translation of the book.
 - 道格拉斯·亚当斯《基本无害》: Douglas Adams, *Mostly Harmless*. 格蕾丝·霍珀: Grace Murray Hopper. Poons 先生 / Cake 太太: Mr. Poons / Mrs. Cake.
 - 托马斯·阿奎那《神学大全》: Thomas Aquinas, *Summa Theologica*. 《星球大战》: *Star Wars*.
@@ -73,6 +74,15 @@ don't want, add a line here and translate the post again.
 - 端到端论证: the end-to-end argument; 重复抑制: duplicate suppression; 请求 ID: request ID; 唯一性约束: uniqueness constraint; 及时性 / 完整性: timeliness / integrity; 避免协调: coordination-avoiding; 审计: auditing; Merkle 树: Merkle tree; 证书透明度: Certificate Transparency
 - 监控 has two senses. In the last section of DDIA notes 12 (做正确的事, about privacy and tracking) it is surveillance: 监控基础设施: surveillance infrastructure, and the thought experiment that swaps 数据 for 监控 swaps "data" for "surveillance" (监控驱动的组织: surveillance-driven organization; 监控流 / 监控仓库: surveillance stream / surveillance warehouse). Everywhere else (监控作业, 监控消费者落后了多少) it is monitoring.
 - 预测分析: predictive analytics; 算法监狱: algorithmic prison; 偏见的洗钱: money laundering for bias; 道德想象力: moral imagination; 系统思维: systems thinking; 数据尾气: data exhaust; 有毒资产: toxic asset; 《通用数据保护条例》: the General Data Protection Regulation (GDPR)
+- 暗线 (the threads DDIA notes 13 follows through the whole book): thread; 数据局部性: data locality; 聚簇索引: clustered index; 堆文件: heap file; 排序键: sort key; 游程编码: run-length encoding; 对象容器文件: object container file; 基于语句的复制: statement-based replication; 传输预写日志: write-ahead log (WAL) shipping; 逻辑日志（基于行）: logical (row-based) log; 去重: deduplication; 因果一致性: causal consistency
+- LSM 树 / B 树 / B+ 树: LSM-tree / B-tree / B+ tree; Bε 树: Bε-tree; RUM 猜想: the RUM conjecture; 读放大 / 写放大 / 更新放大 / 空间放大 / 内存放大: read / write / update / space / memory amplification; 大小分级压实 / 分层压实: size-tiered / leveled compaction; 键值分离: key-value separation; 值日志: value log (vLog); 内部节点 / 叶子节点: internal node / leaf node; 消息缓冲区: message buffer
+- 数据库内部的分布式事务 / 跨异构系统的事务: database-internal / heterogeneous distributed transactions; 孤儿事务: orphaned in-doubt transaction; 混合逻辑时钟: hybrid logical clock (HLC); 全局授时服务: timestamp oracle (TSO); 误差界: error bound; 提交等待: commit wait; Lamport 逻辑时钟: Lamport clock; 预写 (Percolator's first phase): prewrite; 前滚 / 回滚 (resolving a leftover lock): roll forward / roll back; 实际串行执行: actual serial execution; 确定性数据库: deterministic database; 定序层 / 调度层: sequencing layer / scheduling layer; 侦察读: reconnaissance read; 线性一致读: linearizable read; 租约读: lease read
+- 存算分离: compute-storage separation; 湖仓一体: the lakehouse; 对象存储: object storage; 开放表格式: open table format; 元数据文件 / 清单列表 / 清单 (Iceberg): metadata file / manifest list / manifest; 写时复制 / 读时合并: copy-on-write (CoW) / merge-on-read (MoR); 删除文件: delete file; 隐式分区 / 分区演化: hidden partitioning / partition evolution; 时间旅行: time travel; 火山模型 / 迭代器模型: the Volcano model / the iterator model; 向量化执行: vectorized execution; 弹性: elasticity
+- 单库多模收敛: single-database multi-model convergence; 拐点 / 复杂度拐点: tipping point / complexity tipping point; 共享命运: fate sharing; 事务性发件箱: transactional outbox; 墓碑消息: tombstone; 向量检索 / 向量索引: vector search / vector index; 倒排索引: inverted index; 全文检索: full-text search; 混合检索: hybrid search
+
+Rules for the DDIA posts:
+
+- Keep the author's hedges (通常 usually, 往往 often, 可能 may, 大多 mostly, 几乎 almost, 之一 one of, 有些 some) and the line between what the book says (书里说, 书中提到, 原书) and the author's own view (在我看来, 我的理解). Never make a claim stronger than the Chinese.
 
 ## LLM-year terms
 
