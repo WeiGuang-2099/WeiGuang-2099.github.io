@@ -15,7 +15,7 @@ const en = {
   homeLink: 'Dawning, home',
   mainNav: 'Main',
   /** header (archive, about) and footer (tags) links; the categories name themselves */
-  nav: { archive: 'Archive', tags: 'Tags', about: 'About' },
+  nav: { archive: 'Archive', tags: 'Tags', about: 'About', start: 'Start here' },
   theme: { toggle: 'Switch color theme', toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   /** the header link to the same page in the other edition; it names the language it leads to */
   switchTo: { label: '中', name: '中文' },
@@ -59,6 +59,30 @@ const en = {
     kicker: 'Category',
     description: (name: string) => `Posts on Dawning in ${name}, newest first, with their reading time.`,
   },
+  series: {
+    kicker: 'Series',
+    description: (name: string) => `${name}, a series on Dawning, in reading order, with reading times.`,
+    dek: (posts: number, minutes: number, max: number) =>
+      `${plural(posts, 'post')} in reading order, ${minutes} min of reading. Spans show reading time on a 0 to ${max} min scale.`,
+    /** a post's place in its series, said in full; the page shows "7 / 17" */
+    position: (index: number, total: number) => `part ${index} of ${total}`,
+  },
+  start: {
+    title: 'Start here',
+    description: 'A few posts to start with on Dawning, and every series, each in reading order.',
+    dek: (posts: number) =>
+      `New here? These ${posts} posts are a good place to start. Posts that form a series are listed after them, each series in reading order.`,
+    seriesTitle: 'Series',
+    seriesNote: (posts: number, minutes: number) => `${plural(posts, 'post')}, ${minutes} min`,
+  },
+  /** the footer's line and the feed's <copyright>; quoted material stays with its authors */
+  license: {
+    before: 'Posts are licensed under ',
+    name: 'CC BY-NC 4.0',
+    after: ', except quoted material.',
+    url: 'https://creativecommons.org/licenses/by-nc/4.0/',
+    text: 'Posts are licensed under CC BY-NC 4.0, except quoted material.',
+  },
   about: {
     title: 'About',
     description: 'About Dawning (缉熙): where the pen name comes from, and what this blog is about.',
@@ -79,8 +103,22 @@ const en = {
     tocNote: 'Each span shows where a section starts in the post and how long it takes to read.',
     /** label of the previous/next links, which stay in the post's category */
     more: (category: string) => `More in ${category}`,
+    /** the same links when they stay in the post's series */
+    inSeries: (name: string) => `The ${name} series`,
     previous: 'Previous post',
     next: 'Next post',
+    series: 'Series',
+    /** the posts whose text links to this one (src/lib/routes.ts) */
+    backlinks: 'Posts that link here',
+    backlinkCount: (n: number) => plural(n, 'post'),
+    /** at the foot of the text: two sentences, each around one link */
+    erratum: { before: 'Found a mistake? ', link: 'Report it on GitHub', after: '.' },
+    history: { before: 'Every change to this post is in its ', link: 'revision history', after: '.' },
+    /** what the erratum link fills in on GitHub's new-issue form */
+    issue: {
+      title: (title: string) => `Erratum: ${title}`,
+      body: (url: string) => `Post: ${url}\n\nWhat is wrong (please quote the sentence):\n\nWhat it should say:\n`,
+    },
   },
   /**
    * What the copy buttons in code blocks say once clicked; {what} is the button's data-what (the file
@@ -104,7 +142,7 @@ const zh: UIStrings = {
   skipLink: '跳到正文',
   homeLink: '缉熙，首页',
   mainNav: '主导航',
-  nav: { archive: '归档', tags: '标签', about: '关于' },
+  nav: { archive: '归档', tags: '标签', about: '关于', start: '从这里开始' },
   theme: { toggle: '切换配色', toDark: '切换到深色主题', toLight: '切换到浅色主题' },
   switchTo: { label: 'EN', name: 'English' },
   noTranslation: '这篇文章还没有英文版',
@@ -143,6 +181,26 @@ const zh: UIStrings = {
     kicker: '栏目',
     description: (name) => `缉熙“${name}”栏目的文章，按时间倒序排列，附阅读时长。`,
   },
+  series: {
+    kicker: '系列',
+    description: (name) => `${name}，缉熙的系列文章，按阅读顺序排列，附阅读时长。`,
+    dek: (posts, minutes, max) => `${posts} 篇，按阅读顺序排列，读完约需 ${minutes} min。线段表示阅读时长，刻度 0 到 ${max} min。`,
+    position: (index, total) => `第 ${index} 篇，共 ${total} 篇`,
+  },
+  start: {
+    title: '从这里开始',
+    description: '第一次来缉熙，可以先读这几篇；各个系列也列在这里，按阅读顺序排好。',
+    dek: (posts) => `第一次来，可以先从这 ${posts} 篇读起。成系列的文章列在后面，每个系列都按阅读顺序排好了。`,
+    seriesTitle: '系列',
+    seriesNote: (posts, minutes) => `${posts} 篇，共 ${minutes} min`,
+  },
+  license: {
+    before: '文章采用 ',
+    name: 'CC BY-NC 4.0',
+    after: ' 许可，引文除外。',
+    url: 'https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans',
+    text: '文章采用 CC BY-NC 4.0 许可，引文除外。',
+  },
   about: {
     title: '关于',
     description: '关于缉熙（Dawning）：这个笔名的由来，以及这里写些什么。',
@@ -160,8 +218,18 @@ const zh: UIStrings = {
     segment: (n, title, duration) => `第 ${n} 节：${title}，${duration}`,
     tocNote: '每条线段表示一节从文章的哪里开始、读完要多久。',
     more: (category) => `更多${category}`,
+    inSeries: (name) => `${name}系列`,
     previous: '上一篇',
     next: '下一篇',
+    series: '系列',
+    backlinks: '写到这篇的文章',
+    backlinkCount: (n) => `${n} 篇`,
+    erratum: { before: '读到错误，欢迎', link: '在 GitHub 上提交勘误', after: '。' },
+    history: { before: '这篇文章改过的地方，都在它的', link: '修改记录', after: '里。' },
+    issue: {
+      title: (title) => `勘误：${title}`,
+      body: (url) => `文章：${url}\n\n哪里有误（请引用原句）：\n\n应该怎么改：\n`,
+    },
   },
   copy: {
     copied: '已复制',

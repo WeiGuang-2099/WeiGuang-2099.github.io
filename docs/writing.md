@@ -32,7 +32,7 @@ lang: zh-CN
 | `title` | string | 必填 | 标题。标题里的冒号（全角“：”或英文“: ”）是换行点，窄屏上会在冒号后面换行。 |
 | `description` | string | 必填 | 摘要，同时作为页面的 meta description。 |
 | `pubDate` | 日期 | 必填 | 发布日期，写成 `2026-10-03`（同一天有多篇时可以加时间，见表格下面）。 |
-| `updatedDate` | 日期 | 无 | 更新日期，填了才会在文章页显示 “Updated”。 |
+| `updatedDate` | 日期 | 无 | 更新日期，填了才会在文章页显示“更新”。内容有实质改动（补充、更正、加图）时写改动那天；只改 frontmatter 或错别字不用写；不晚于 `pubDate` 的不要写。每一次改动都另有记录，见下面的“文章末尾”。 |
 | `category` | string | 必填 | 栏目，六选一：`projects`（作品）、`reading-notes`（读书笔记）、`software-design`（软件设计）、`agents`（智能体工程）、`essays`（随笔）、`retrospectives`（复盘）。漏写或写错时构建会报错，见下面的“栏目”。 |
 | `tags` | string[] | `[]` | 标签。每个标签都有自己的页面 `/tags/<标签>/`（小写，空格变 `-`，中文保留）。 |
 | `draft` | boolean | `false` | 草稿只在 `npm run dev` 里显示，不会出现在正式构建的任何页面、RSS 和 sitemap 里。但文件本身仍在公开仓库里，见下面的“草稿”。 |
@@ -77,6 +77,36 @@ src/content/drafts/my-post/index.md     -> /posts/my-post/（只在 npm run dev 
 - 栏目颜色用在阅读时长线、文章目录的瀑布图、文章标题下和各个二级标题下的分节线，以及栏目名前的小圆点上。归档页和标签页列出多个栏目的文章，所以每篇下面会写出栏目名，说明颜色的意思。
 - `software-design` 和 `retrospectives` 带有 `upcoming`，写的是占位时显示的状态（软件设计是“在读”，复盘是“整理中”）：没有正式文章时，首页给它们各留一块占位，只显示栏目名和状态，没有链接、篇数和标题，也没有栏目页。有了第一篇正式文章，它就和其他栏目一样。`npm run dev` 会把草稿算进去，所以本地看到的是草稿列表，不是占位。
 - 加一个栏目：在 `categories.ts` 里加一项（id 会成为网址，不要和 `about`、`archive`、`tags`、`posts`、`en` 重名），再在 `src/styles/global.css` 里给它定义 `--lane-<id>` 颜色（浅色一处，深色两处）。
+
+## 系列
+
+要按顺序读的一组文章（一本书的逐章笔记、一个项目的几篇复盘）是一个系列，定义在 `src/lib/series.ts`：每个系列有中英文名字，和按阅读顺序排好的文章 slug。一篇文章最多属于一个系列，写进两个系列时构建会报错。
+
+| 系列 | 名字 | 文章 |
+| --- | --- | --- |
+| `laishilu` | 《来时路》 | `laishilu-design`、`laishilu-drift`、`laishilu-engineering` |
+| `ddia` | DDIA 读书笔记 | `ddia-01` 到 `ddia-17` |
+| `llm-year` | 《What We Learned from a Year of Building with LLMs》读书笔记 | `llm-year-01` 到 `llm-year-04` |
+| `aposd` | APOSD 读书笔记 | `aposd-01` 到 `aposd-03` |
+| `dfilterforge` | DFilterForge 复盘 | `dfilterforge-retro-00` 到 `dfilterforge-retro-06` |
+
+- 系列里的文章，属性行多一项“系列”：系列名链到系列页，后面是它的位置，比如 `7 / 17`。文末的上一篇、下一篇只在系列里走，系列的第一篇没有上一篇，最后一篇没有下一篇。不属于系列的文章，上一篇、下一篇照旧在栏目里走。
+- 系列页 `/series/<id>/`（英文版 `/en/series/<id>/`）按阅读顺序列出全部文章。系列里的文章都在同一个栏目时，页眉标出这个栏目。
+- 系列写在这里而不是 frontmatter 里，是因为 Hello World 贴着 schema 的原文（见 docs/maintenance.md），加字段要连带重译 Hello World。
+- 新文章属于某个系列时，发布前把它的 slug 按阅读顺序加进列表。列表里有、却还没有发布的 slug（比如还是草稿）会被跳过，构建时在终端里提示一行。
+- 加一个系列：在 `series.ts` 里加一项。id 会成为网址的一段，那里的顺序也是“从这里开始”页上系列的顺序。
+
+## 文章末尾
+
+正文和脚注之后，每篇文章（草稿除外）都有三样东西，都在构建时生成，写文章时不用管：
+
+- **勘误**：一个链接，打开 GitHub 上新建 issue 的页面，标题和正文已经填好文章的标题和网址。
+- **修改记录**：链到这篇文章的文件在 GitHub 上的全部提交。英文版链到 `index.en.md` 的提交。
+- **写到这篇的文章**：正文里链接了这篇文章的其他文章，按 `/posts/<slug>/` 或 `/en/posts/<slug>/` 从原文里找，所以文章之间的链接要写成这种站内路径。已经作为上一篇、下一篇出现的不再列；别的栏目的文章排在前面（长笔记页上，先看到由它写成的短随笔），同一栏目的在后，各自按时间倒序。别的栏目的文章会写出栏目名，说明它的线段颜色。
+
+## 从这里开始
+
+`/start/`（英文版 `/en/start/`）给第一次来的读者：先是作者挑的几篇，再是全部系列。篇目写在 `src/lib/site.ts` 的 `START_HERE` 里，按 slug、按显示顺序；首页简介下的链接指向这里。
 
 ## 阅读时长和目录
 

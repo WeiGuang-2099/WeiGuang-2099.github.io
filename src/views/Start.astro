@@ -1,0 +1,64 @@
+---
+/*
+ * The start page: the posts the author points a first-time reader to (START_HERE in src/lib/site.ts), in
+ * the same waterfall as every list, then every series (src/lib/series.ts), each linked to its page in
+ * reading order.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import CategoryLink from '../components/CategoryLink.astro';
+import { getPosts, listAxis, summarize } from '../lib/posts';
+import { SERIES, SERIES_IDS, seriesPosts, seriesUrl } from '../lib/series';
+import { START_HERE } from '../lib/site';
+import type { Locale } from '../lib/i18n';
+import { UI } from '../lib/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const all = await summarize(await getPosts(locale));
+const axis = listAxis(all.map((s) => s.minutes));
+const byId = new Map(all.map((s) => [s.post.id, s]));
+
+const picks = START_HERE.flatMap((slug) => {
+  const item = byId.get(slug);
+  if (!item) console.warn(`[start] ${slug} is in START_HERE (src/lib/site.ts) but is not published; it is left out.`);
+  return item ? [item] : [];
+});
+
+const series = SERIES_IDS.flatMap((id) => {
+  const items = seriesPosts(id, all.map((s) => s.post)).map((post) => byId.get(post.id)!);
+  if (items.length === 0) return [];
+  const categories = [...new Set(items.map((item) => item.category))];
+  return [{ id, posts: items.length, minutes: items.reduce((sum, item) => sum + item.minutes, 0), category: categories.length === 1 ? categories[0] : undefined }];
+});
+---
+<BaseLayout locale={locale} title={t.start.title} description={t.start.description}>
+  <div class="container page">
+    <header class="page-head">
+      <h1>{t.start.title}</h1>
+      <p class="page-dek">{t.start.dek(picks.length)}</p>
+    </header>
+    <PostList locale={locale} items={picks} axis={axis} titleTag="h2" />
+
+    {series.length > 0 && (
+      <section class="series-index" aria-labelledby="series-title">
+        <div class="section-head">
+          <h2 id="series-title">{t.start.seriesTitle}</h2>
+        </div>
+        <ul class="series-list">
+          {series.map(({ id, posts, minutes, category }) => (
+            <li>
+              <a class="series-name" href={seriesUrl(id, locale)}>{SERIES[id].name[locale]}</a>
+              {category && <CategoryLink category={category} locale={locale} />}
+              <span class="series-count">{t.start.seriesNote(posts, minutes)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>

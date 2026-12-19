@@ -1,0 +1,38 @@
+---
+/*
+ * A series (src/lib/series.ts): its posts in reading order, on the lists' shared scale. When they are all in
+ * one category, the kicker names it (the label of the spans' pigment) and the header marks it as the
+ * current section; otherwise every row names its own.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import CategoryLink from '../components/CategoryLink.astro';
+import { SERIES, type SeriesId } from '../lib/series';
+import type { Axis, PostSummary } from '../lib/posts';
+import type { Locale } from '../lib/i18n';
+import { UI } from '../lib/ui';
+
+interface Props {
+  locale: Locale;
+  id: SeriesId;
+  items: PostSummary[];
+  minutes: number;
+  axis: Axis;
+}
+
+const { locale, id, items, minutes, axis } = Astro.props;
+const t = UI[locale];
+const name = SERIES[id].name[locale];
+const categories = [...new Set(items.map((item) => item.category))];
+const category = categories.length === 1 ? categories[0] : undefined;
+---
+<BaseLayout locale={locale} title={name} description={t.series.description(name)} category={category}>
+  <div class="container page">
+    <header class="page-head">
+      <p class="page-kicker">{t.series.kicker}{category && <Fragment> <span aria-hidden="true">·</span> <CategoryLink category={category} locale={locale} /></Fragment>}</p>
+      <h1>{name}</h1>
+      <p class="page-dek">{t.series.dek(items.length, minutes, axis.max)}</p>
+    </header>
+    <PostList locale={locale} items={items} axis={axis} titleTag="h2" showCategory={!category} />
+  </div>
+</BaseLayout>

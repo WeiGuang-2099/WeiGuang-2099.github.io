@@ -26,7 +26,7 @@ npm run translate  # 用 DeepSeek 把还没有英文版的文章翻译成英文�
 
 ## 文档
 
-- [写一篇文章](docs/writing.md)：文件放在哪里、frontmatter、草稿、栏目、阅读时长和目录、代码块、图片和 SVG 插图、MDX
+- [写一篇文章](docs/writing.md)：文件放在哪里、frontmatter、草稿、栏目、系列、文章末尾、从这里开始、阅读时长和目录、代码块、图片和 SVG 插图、MDX
 - [英文版](docs/translation.md)：英文版从哪里来、DeepSeek 的配置、翻译和核对、中文改过以后
 - [维护](docs/maintenance.md)：部署、访问统计、站点介绍和分享图、字体、渲染缓存
 
@@ -41,16 +41,16 @@ scripts/glossary.md            翻译用的术语表
 src/content.config.ts          文章集合（posts）、英文版集合（translations）的定义和 frontmatter schema
 src/content/posts/             文章（英文版 index.en.md 放在原文旁边）
 src/content/drafts/            草稿（不进仓库，只在 npm run dev 里显示，需要时自己建）
-src/pages/                     路由：中文版的首页、文章、栏目、归档、标签、About、404、RSS
+src/pages/                     路由：中文版的首页、文章、栏目、系列、从这里开始、归档、标签、About、404、RSS
 src/pages/en/                  路由：英文版的同一套页面
 src/views/                     页面内容：每个页面只写一份，中文和英文路由共用
 src/layouts/BaseLayout.astro   页面骨架：<head>（SEO、Open Graph、hreflang、字体）、页眉、页脚、主题切换、访问统计脚本
 src/components/                页眉（语言切换）、文章列表、目录瀑布图、标签等组件
-src/lib/                       数据整理：文章和它的英文版、栏目（categories.ts）、阅读时长、坐标轴、日期格式；界面文字（ui.ts）
+src/lib/                       数据整理：文章和它的英文版、栏目（categories.ts）、系列（series.ts）、阅读时长、坐标轴、日期格式；界面文字（ui.ts）
 src/plugins/                   Markdown 插件和代码高亮主题（构建时运行）
 src/styles/global.css          全部样式（颜色变量、排版、布局、组件、深色模式）
 ```
 
 ## 许可
 
-文章内容版权归作者所有。
+文章采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans) 许可：署名、非商业使用，可以转载、翻译和改编；文中引用的书籍和他人文字除外，版权归原作者。网站源码不在此列。

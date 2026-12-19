@@ -13,7 +13,10 @@ const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; {year} {t.siteName}</p>
+    <div>
+      <p>&copy; {year} {t.siteName}</p>
+      <p class="license">{t.license.before}<a rel="license" href={t.license.url}>{t.license.name}</a>{t.license.after}</p>
+    </div>
     <ul>
       <li><a href={localePath(locale, '/tags/')}>{t.nav.tags}</a></li>
       <li><a href={SITE.github}>GitHub</a></li>

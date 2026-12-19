@@ -1,0 +1,9 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Series from '../../../views/Series.astro';
+import { seriesPaths } from '../../../lib/routes';
+
+export const getStaticPaths = () => seriesPaths('en');
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+<Series {...Astro.props} />

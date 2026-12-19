@@ -30,6 +30,14 @@
 - 分享图 `public/og.png`（1200×630）：右边那句英文是画在图上的，介绍改了就要重画这张图；
 - README 开头。
 
+## 许可协议
+
+文章采用 CC BY-NC 4.0，引文除外（2026-12-19 定）。这句话写在三处，改协议时要一起改，中英文各一份：
+
+- 页脚：`src/lib/ui.ts` 里的 `license`（文字和协议页的链接，中文版链到简体中文的协议页），由 `src/components/SiteFooter.astro` 显示；
+- RSS 频道的 `<copyright>`：同一个 `license.text`，见 `src/lib/routes.ts`；
+- README 末尾的“许可”。
+
 ## 字体
 
 字体全部自托管（`@fontsource`），不依赖 Google Fonts，国内访问也能正常加载：
