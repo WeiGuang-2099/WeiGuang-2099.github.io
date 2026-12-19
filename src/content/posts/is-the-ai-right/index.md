@@ -2,6 +2,7 @@
 title: "AI 说它答对了，你怎么知道？"
 description: "三个错答案拿了满分，判卷的程序却一分没算错。十二组比较里唯一好看的那个结果，是对方一直回“请求太多”造出来的。"
 pubDate: 2026-12-11
+updatedDate: 2026-12-13
 category: essays
 tags: ["plain-language", "dfilterforge", "evaluation", "llm"]
 ---

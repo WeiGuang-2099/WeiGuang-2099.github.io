@@ -2,6 +2,7 @@
 title: "APOSD 读书笔记 01：一切都关乎复杂性"
 description: "《A Philosophy of Software Design》第二版第 1 章的笔记：为什么写软件最大的限制是理解力，对付复杂性的两条路，设计为什么永远做不完，以及作者建议怎样读这本书。"
 pubDate: 2026-12-01
+updatedDate: 2026-12-09
 category: software-design
 tags: ["aposd", "software-design", "reading-notes"]
 ---

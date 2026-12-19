@@ -2,6 +2,7 @@
 title: "为什么一个小改动要两周"
 description: "换一条横幅的颜色，程序员说要两周。真正动手改的也许只要一个下午，剩下的时间，大多花在找“还有哪儿”上。"
 pubDate: 2026-12-12
+updatedDate: 2026-12-13
 category: essays
 tags: ["plain-language", "aposd", "software-design"]
 ---

@@ -2,6 +2,7 @@
 title: "DFilterForge 复盘 00：总览"
 description: "DFilterForge 让 LLM 根据一句英文请求写 Wireshark 显示过滤器，再用固定版本的 tshark 在合成抓包上判对错。这一篇是复盘系列的总览：用一个例子走一遍流程，给出三组主要的数字和两个多月的时间线，说说坑集中在哪里、最值得一读的十个坑分别在哪一篇，以及还没做完的事。"
 pubDate: 2026-12-05
+updatedDate: 2026-12-07
 category: retrospectives
 tags: ["dfilterforge", "evaluation", "llm", "retrospective"]
 ---

@@ -2,6 +2,7 @@
 title: "APOSD 读书笔记 02：复杂性的本质"
 description: "《A Philosophy of Software Design》第二版第 2 章的笔记：复杂性的实用定义，变更放大、认知负荷、未知的未知三种症状，依赖与晦涩两个成因，以及复杂性为什么是一点点累积出来的。"
 pubDate: 2026-12-02
+updatedDate: 2026-12-09
 category: software-design
 tags: ["aposd", "software-design", "reading-notes"]
 ---
